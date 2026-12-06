@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Top Gunz Redesign Concepts</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a studio presenting five directions to a client: clear, visual, no jargon.
+   IDEA: a showroom: each concept parked on its own bay, desktop screen with the phone beside it.
+   PICTURE: real screenshots of each built concept in a browser frame with a phone frame overlapping.
+   COLOUR and TYPE: the client's own black, charcoal #2F2E2E and green #28CF0A; Archivo wide.
+   LAYOUT: intro + what changes, five concept bays alternating sides, shared SEO plan, next steps. */
+:root{--g:#28CF0A;--k:#000;--c:#2F2E2E;--c2:#1a1a1a;--mut:#b8b8b8;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--k);color:#fff;font:17px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:var(--g)}
+h1,h2,h3{font-stretch:112%;font-weight:900;line-height:1.05;margin:0 0 .4em;text-wrap:balance}
+h1{font-size:clamp(36px,5.2vw,64px)}h2{font-size:clamp(28px,3.6vw,44px)}h3{font-size:20px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
+.band{padding:clamp(48px,6vw,88px) 0}
+:focus-visible{outline:3px solid var(--g);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;background:var(--g);color:#000;font-weight:800;text-decoration:none}
+.btn.o{background:none;color:#fff;border:2px solid #555}
+.jump{position:sticky;top:0;z-index:10;background:rgba(0,0,0,.9);backdrop-filter:blur(8px);border-bottom:1px solid #222}
+.jump .wrap{display:flex;gap:6px 22px;overflow-x:auto;padding-block:14px;white-space:nowrap}
+.jump a{flex:none;text-decoration:none;color:#ddd;font-weight:600}.jump a:hover{color:var(--g)}
+.intro{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:48px;align-items:end}
+.intro p{color:#ddd;font-size:19px}
+.was{background:var(--c);border-radius:16px;padding:24px}
+.was h3{color:var(--g)}
+.was ul{margin:0;padding-left:20px;color:#ddd}.was li{margin-bottom:6px}
+.palette{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.palette span{display:flex;align-items:center;gap:8px;font-size:14px;color:#ccc}
+.palette i{width:28px;height:28px;border-radius:6px;border:1px solid #555}
+/* bays */
+.bay{border-top:1px solid #222}
+.bay .wrap{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:center}
+.bay:nth-of-type(even) .shots{order:2}
+.shots{position:relative;padding:0 0 40px 0}
+.browser{background:#222;border-radius:12px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.6),0 0 0 1px #333}
+.browser .chrome{display:flex;gap:6px;padding:10px 12px;background:#2b2b2b;align-items:center}
+.browser .chrome i{width:10px;height:10px;border-radius:50%;background:#555}
+.browser .chrome span{margin-left:10px;font-size:12px;color:#999;background:#1a1a1a;border-radius:6px;padding:2px 10px;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.browser img{width:100%;aspect-ratio:3/2;object-fit:cover;object-position:top}
+.phone{position:absolute;right:-12px;bottom:0;width:24%;min-width:96px;border:6px solid #111;border-radius:22px;overflow:hidden;box-shadow:0 20px 40px rgba(0,0,0,.7),0 0 0 1px #444;background:#000}
+.phone img{width:100%;aspect-ratio:390/760;object-fit:cover;object-position:top}
+.tag{display:inline-block;background:var(--g);color:#000;font-weight:800;font-size:14px;border-radius:6px;padding:3px 10px;margin-bottom:12px}
+.copy p{color:#ddd}
+.copy dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 14px;margin:18px 0}
+.copy dt{color:var(--g);font-weight:700}
+.copy dd{margin:0;color:#ddd}
+.copy .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+details.full{margin-top:16px;border:1px solid #333;border-radius:10px}
+details.full summary{cursor:pointer;padding:12px 16px;font-weight:700;min-height:44px}
+details.full img{width:100%;border-radius:0 0 10px 10px}
+/* shared */
+.grey{background:var(--c)}
+.feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:26px}
+.feat div{background:#000;border-radius:14px;padding:22px}
+.feat h3{color:var(--g)}
+.feat ul{margin:0;padding-left:18px;color:#ddd;font-size:16px}
+.cal{width:100%;border-collapse:collapse;margin-top:22px;font-size:16px}
+.cal th,.cal td{padding:10px 12px;border-bottom:1px solid #333;text-align:left;vertical-align:top}
+.cal th{color:var(--g)}
+.cal td:first-child{white-space:nowrap;color:#aaa}
+.steps{counter-reset:n;list-style:none;padding:0;display:grid;gap:12px;max-width:820px}
+.steps li{position:relative;padding:14px 18px 14px 58px;background:var(--c2);border-radius:12px;color:#ddd}
+.steps li::before{counter-increment:n;content:counter(n);position:absolute;left:16px;top:14px;width:28px;height:28px;border-radius:50%;background:var(--g);color:#000;font-weight:800;display:grid;place-items:center;font-size:15px}
+.steps b{color:#fff}
+.small{font-size:14px;color:#999}
+@media(max-width:900px){
+  .intro,.bay .wrap,.feat{grid-template-columns:1fr}
+  .bay:nth-of-type(even) .shots{order:0}
+  .phone{right:0}
+}
+@media(max-width:600px){
+  .cal thead{display:none}.cal tr{display:grid;padding:10px 0;border-bottom:1px solid #333}.cal td{border:0;padding:2px 0}
+}
+</style>
+</head>
+<body>
+<nav class="jump" aria-label="Concepts"><div class="wrap">
+  <a href="#spray-booth">Spray Booth</a><a href="#before-after">Before &amp; After</a><a href="#job-card">Job Card</a><a href="#garage-journal">Garage Journal</a><a href="#local-hero">Local Hero</a><a href="#seo-plan">SEO plan</a><a href="#next">Next steps</a>
+</div></nav>
+
+<main>
+<section class="band"><div class="wrap intro">
+  <div>
+    <h1>Top Gunz Autopaint: five directions for the new website</h1>
+    <p>Five homepage concepts, all hand-coded (no Wix) and all in the original black, charcoal and green. Each one has clear calls to action, local SEO built in, a blog and a newsletter signup. They use the client’s real photos, contact details and their one published review.</p>
+    <div class="palette" aria-label="Brand colours kept from the current site">
+      <span><i style="background:#000"></i>Black #000000</span><span><i style="background:#2F2E2E"></i>Charcoal #2F2E2E</span><span><i style="background:#28CF0A"></i>Green #28CF0A</span><span><i style="background:#fff"></i>White</span>
+    </div>
+  </div>
+  <div class="was">
+    <h3>What the current site is missing</h3>
+    <ul>
+      <li>No quote form. Contact details only appear at the bottom of the page.</li>
+      <li>Page title is just “Body Shop | Topgunz autopaint | Burton-on-Trent” and the meta description is a keyword list.</li>
+      <li>No blog or newsletter, so there is nothing new for Google to index.</li>
+      <li>Every gallery photo has the same alt text.</li>
+      <li>Footer still says © 2021, and the site runs on Wix.</li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="bay band" id="spray-booth"><div class="wrap">
+  <div class="shots">
+    <div class="browser"><div class="chrome"><i></i><i></i><i></i><span>topgunzautopaint.com</span></div><img src="shots/web/concept-1-spray-booth-desk.jpg" alt="Concept 1 desktop: dark hero photo with quote form"></div>
+    <div class="phone"><img src="shots/web/concept-1-spray-booth-mob.jpg" alt="Concept 1 on a phone"></div>
+  </div>
+  <div class="copy">
+    <span class="tag">Idea 1</span>
+    <h2>Spray Booth</h2>
+    <p>Dark and cinematic, like the booth at night. A full-width photo of the team at work, with the quote form right in the first screen.</p>
+    <dl><dt>Best for</dt><dd>Getting the most enquiries straight away</dd><dt>Main CTA</dt><dd>Quote form in the hero, plus a sticky call bar on mobile</dd><dt>Blog</dt><dd>3-card blog row with a green newsletter banner</dd></dl>
+    <div class="row"><a class="btn" href="concept-1-spray-booth.html">Open concept</a></div>
+    <details class="full"><summary>See the whole homepage</summary><img src="shots/web/concept-1-spray-booth-full.jpg" alt="Concept 1 full page" loading="lazy"></details>
+  </div>
+</div></section>
+
+<section class="bay band" id="before-after"><div class="wrap">
+  <div class="shots">
+    <div class="browser"><div class="chrome"><i></i><i></i><i></i><span>topgunzautopaint.com</span></div><img src="shots/web/concept-2-before-after-desk.jpg" alt="Concept 2 desktop: before and after slider of a red door repair"></div>
+    <div class="phone"><img src="shots/web/concept-2-before-after-mob.jpg" alt="Concept 2 on a phone"></div>
+  </div>
+  <div class="copy">
+    <span class="tag">Idea 2</span>
+    <h2>Before &amp; After</h2>
+    <p>Proof first. The hero is a drag slider over a real repair, and there are three more below. It uses the grey from the old gallery, black bands and italic condensed type like the logo.</p>
+    <dl><dt>Best for</dt><dd>Building trust when people compare body shops</dd><dt>Main CTA</dt><dd>“Send a photo for a quote” form with photo upload</dd><dt>Blog</dt><dd>Magazine layout with a featured post, plus newsletter</dd></dl>
+    <div class="row"><a class="btn" href="concept-2-before-after.html">Open concept</a></div>
+    <details class="full"><summary>See the whole homepage</summary><img src="shots/web/concept-2-before-after-full.jpg" alt="Concept 2 full page" loading="lazy"></details>
+  </div>
+</div></section>
+
+<section class="bay band" id="job-card"><div class="wrap">
+  <div class="shots">
+    <div class="browser"><div class="chrome"><i></i><i></i><i></i><span>topgunzautopaint.com</span></div><img src="shots/web/concept-3-job-card-desk.jpg" alt="Concept 3 desktop: clickable car diagram and job card form"></div>
+    <div class="phone"><img src="shots/web/concept-3-job-card-mob.jpg" alt="Concept 3 on a phone"></div>
+  </div>
+  <div class="copy">
+    <span class="tag">Idea 3</span>
+    <h2>Job Card</h2>
+    <p>A tool, not a brochure. Customers tap the damaged panels on a car drawing, pick what needs doing, add their reg and send. The workshop gets a much clearer enquiry.</p>
+    <dl><dt>Best for</dt><dd>Better-quality leads with less back and forth</dd><dt>Main CTA</dt><dd>Interactive damage diagram plus job card form</dd><dt>Blog</dt><dd>“Workshop notes” cards and newsletter</dd></dl>
+    <div class="row"><a class="btn" href="concept-3-job-card.html">Open concept</a></div>
+    <details class="full"><summary>See the whole homepage</summary><img src="shots/web/concept-3-job-card-full.jpg" alt="Concept 3 full page" loading="lazy"></details>
+  </div>
+</div></section>
+
+<section class="bay band" id="garage-journal"><div class="wrap">
+  <div class="shots">
+    <div class="browser"><div class="chrome"><i></i><i></i><i></i><span>topgunzautopaint.com</span></div><img src="shots/web/concept-4-garage-journal-desk.jpg" alt="Concept 4 desktop: white editorial layout with paint fan deck illustration"></div>
+    <div class="phone"><img src="shots/web/concept-4-garage-journal-mob.jpg" alt="Concept 4 on a phone"></div>
+  </div>
+  <div class="copy">
+    <span class="tag">Idea 4</span>
+    <h2>Garage Journal</h2>
+    <p>Content-led for SEO. A clean white magazine front page with a paint fan deck illustration. The blog (“Garage Journal”) and a monthly email are the centre of the site, with the services index just below.</p>
+    <dl><dt>Best for</dt><dd>Growing Google traffic over time through articles</dd><dt>Main CTA</dt><dd>Top-bar phone, “Free quote” button, call-back form</dd><dt>Blog</dt><dd>Featured articles, a 6-title content plan, newsletter with topic choices</dd></dl>
+    <div class="row"><a class="btn" href="concept-4-garage-journal.html">Open concept</a></div>
+    <details class="full"><summary>See the whole homepage</summary><img src="shots/web/concept-4-garage-journal-full.jpg" alt="Concept 4 full page" loading="lazy"></details>
+  </div>
+</div></section>
+
+<section class="bay band" id="local-hero"><div class="wrap">
+  <div class="shots">
+    <div class="browser"><div class="chrome"><i></i><i></i><i></i><span>topgunzautopaint.com</span></div><img src="shots/web/concept-5-local-hero-desk.jpg" alt="Concept 5 desktop: illustrated night scene of the Top Gunz unit with a green neon sign"></div>
+    <div class="phone"><img src="shots/web/concept-5-local-hero-mob.jpg" alt="Concept 5 on a phone"></div>
+  </div>
+  <div class="copy">
+    <span class="tag">Idea 5</span>
+    <h2>Local Hero</h2>
+    <p>Built for “near me” searches. An illustrated night scene of the unit on Wharf Road with a neon Top Gunz sign, a freshly painted car and the collection van, set against Burton’s brewery chimneys. It also has a FAQ marked up for Google, a map card and a “Leave us a Google review” button.</p>
+    <dl><dt>Best for</dt><dd>Ranking in Google Maps and local results</dd><dt>Main CTA</dt><dd>Contact rail, quote form with collection option</dd><dt>Blog</dt><dd>List of posts with a newsletter card beside it</dd></dl>
+    <div class="row"><a class="btn" href="concept-5-local-hero.html">Open concept</a></div>
+    <details class="full"><summary>See the whole homepage</summary><img src="shots/web/concept-5-local-hero-full.jpg" alt="Concept 5 full page" loading="lazy"></details>
+  </div>
+</div></section>
+
+<section class="band grey" id="seo-plan"><div class="wrap">
+  <h2>What every concept includes</h2>
+  <div class="feat">
+    <div><h3>SEO</h3><ul><li>One clear H1 that says what the business does and where</li><li>Title and meta description written for searchers</li><li>AutoBodyShop schema: address, hours, phone, socials</li><li>Descriptive alt text on every photo</li><li>Fast static HTML, mobile first</li></ul></div>
+    <div><h3>Calls to action</h3><ul><li>Click-to-call in the header</li><li>Sticky “Call / Quote” bar on phones</li><li>Quote form above the fold or one tap away</li><li>“Text us a photo” link</li><li>CTA under every service</li></ul></div>
+    <div><h3>Blog and newsletter</h3><ul><li>Blog section on the homepage</li><li>A full sample post (<a href="blog-post.html">open it</a>) with article schema and breadcrumbs</li><li>Newsletter signup on every page</li><li>Ready for Mailchimp, MailerLite or Brevo</li></ul></div>
+  </div>
+  <h3 style="margin-top:40px">Suggested first six blog posts</h3>
+  <table class="cal">
+    <thead><tr><th>Month</th><th>Post</th><th>Search it targets</th></tr></thead>
+    <tbody>
+      <tr><td>Month 1</td><td>Kerbed alloys: repair or replace? (written)</td><td>alloy wheel repair Burton</td></tr>
+      <tr><td>Month 2</td><td>Returning a lease car? What gets charged</td><td>lease return damage repair</td></tr>
+      <tr><td>Month 3</td><td>How colour matching works</td><td>car paint colour match near me</td></tr>
+      <tr><td>Month 4</td><td>Partial vs full respray</td><td>car respray Burton upon Trent</td></tr>
+      <tr><td>Month 5</td><td>Bumper scuff or crack: what to check</td><td>bumper scuff repair Burton</td></tr>
+      <tr><td>Month 6</td><td>After a bump: photos, quotes and your insurer</td><td>insurance body shop Burton</td></tr>
+    </tbody>
+  </table>
+  <p class="small">Search terms are suggestions. Check them with Google Search Console once the site is live.</p>
+</div></section>
+
+<section class="band" id="next"><div class="wrap">
+  <h2>Next steps with the client</h2>
+  <ol class="steps">
+    <li><b>Pick a direction.</b> Mixing is fine, for example the Spray Booth hero with the Before &amp; After sliders.</li>
+    <li><b>Confirm the facts:</b> which photos are true before and after pairs, the service area for collection, more reviews they can share, and any accreditations.</li>
+    <li><b>Build the full site:</b> one page per service (body repairs, resprays, alloys, lease and insurance), plus the gallery, blog and contact pages.</li>
+    <li><b>Connect the forms</b> to email (Formspree or Netlify Forms) and the newsletter to MailerLite or Mailchimp.</li>
+    <li><b>Go live without losing rankings:</b> host on Netlify or Cloudflare Pages, point the domain away from Wix, and set up 301 redirects from the old pages.</li>
+    <li><b>Local SEO:</b> update the Google Business Profile with the new site, and ask happy customers for Google reviews.</li>
+  </ol>
+</div></section>
+</main>
+</body>
+</html>
