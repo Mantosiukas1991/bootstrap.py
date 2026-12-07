@@ -1,0 +1,70 @@
+# Top Gunz Autopaint website
+
+The new website for Top Gunz Autopaint (Burton upon Trent), built from the "Spray Booth" concept. It is a plain static site: HTML, one stylesheet and one small script. No Wix, no WordPress, nothing to update or patch.
+
+## What's here
+
+```
+topgunz-site/
+  build.py        builds every page from src/ into dist/
+  src/            page content (one file per page)
+  dist/           the finished site: this folder is what gets hosted
+    css/site.css  all the styling
+    js/site.js    menu, forms, before/after sliders, gallery arrows
+    img/          the client's photos
+    sitemap.xml, robots.txt, _redirects (all generated)
+```
+
+### Pages
+
+| Page | File | Aimed at searches like |
+|---|---|---|
+| Home | `index.html` | body shop Burton upon Trent |
+| Body repairs | `body-repairs.html` | dent repair Burton, bumper scuff repair |
+| Resprays | `resprays.html` | car respray Burton upon Trent |
+| Alloy wheel repairs | `alloy-wheel-repairs.html` | alloy wheel repair Burton |
+| Lease & insurance repairs | `lease-insurance-repairs.html` | lease return damage repair |
+| Gallery | `gallery.html` | (replaces the old "Top Gunz Vidz" page) |
+| Blog | `blog.html` + 3 articles | the questions customers ask |
+| Contact | `contact.html` | Top Gunz Autopaint contact |
+| 404 | `404.html` | shown for missing pages |
+
+### SEO built in
+
+- A unique title, description and single H1 on every page
+- Structured data on every page: the business itself (address, phone, hours, socials), plus breadcrumbs, FAQs, services and blog posts where they apply
+- `sitemap.xml` and `robots.txt`
+- A 301 redirect from the old `/top-gunz-vidz` page to `/gallery`, so it keeps any Google ranking it has
+- Real image sizes and lazy loading, so pages load fast and don't jump around
+
+## Editing
+
+1. Change the page in `src/` (or `dist/css/site.css` for styling).
+2. Run `python3 build.py` (Pillow, `pip install pillow`, is used to read image sizes).
+3. The updated pages are in `dist/`.
+
+Shared parts live in `build.py`, so they only need changing once:
+- phone, email, address and social links: the `BIZ` dictionary
+- the menu: `NAV`
+- the quote form, newsletter box, review and green call-to-action band
+
+In a page, these placeholders are filled in by the build: `{{QUOTE_FORM}}` (or `{{QUOTE_FORM:Respray}}` to preselect a service), `{{NEWSLETTER}}`, `{{REVIEW}}`, `{{CTA}}` (or `{{CTA:Title|Text}}`) and `{{CRUMBS}}`.
+
+### Adding a blog post
+
+Copy one of the article files in `src/`, change the `path`, `title`, `description`, `crumbs` and `article.date` in its header, write the post, add a card for it to `src/blog.html` (and the homepage if you like), then run the build. The sitemap updates by itself.
+
+## Going live
+
+1. **Host on Netlify** (free tier is enough): create a site and drag the `dist/` folder in, or connect this repository with `topgunz-site/dist` as the publish directory. In Site settings, turn on **Pretty URLs** so `/resprays` works without `.html`.
+2. **Forms**: the quote and newsletter forms use Netlify Forms and work as soon as the site is on Netlify. Under Forms → Form notifications, add an email notification to `topgunzautopaint@gmail.com`. In a preview anywhere else, the forms show a message and send nothing.
+3. **Domain**: in the domain registrar (currently pointed at Wix), point `topgunzautopaint.com` at Netlify, then cancel the Wix plan once the new site is live.
+4. **Google**: add the site to Google Search Console, submit `https://www.topgunzautopaint.com/sitemap.xml`, and update the website link on the Google Business Profile.
+5. **Newsletter**: Netlify collects sign-ups to start with. When the client picks a newsletter tool (MailerLite, Mailchimp or Brevo), swap the newsletter form in `build.py` for that tool's embed form.
+
+## Check with the client before launch
+
+- That each before and after pair in the gallery is the same car (the alloy pair is captioned as two different wheels)
+- That they are closed on Sundays (the old site only listed Mon–Fri and Saturday)
+- The service and blog wording, so it sounds like them
+- Any more reviews they are happy to show, and any accreditations or guarantees to add

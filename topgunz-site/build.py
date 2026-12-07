@@ -1,0 +1,323 @@
+#!/usr/bin/env python3
+"""Build the Top Gunz Autopaint static site.
+
+Each page's content lives in src/<name>.html and starts with a JSON header:
+    <!--meta {"title": "...", "description": "...", ...} -->
+This script wraps it in the shared head, header, footer and call bar, fills in
+the {{QUOTE_FORM}}, {{NEWSLETTER}}, {{CTA}} and {{REVIEW}} placeholders, adds
+structured data (business, breadcrumbs, FAQ, blog posts) and writes dist/<name>.html,
+plus sitemap.xml, robots.txt and _redirects.
+
+Run:  python3 build.py
+"""
+import html
+import json
+from functools import lru_cache
+import re
+from datetime import date
+from pathlib import Path
+
+ROOT = Path(__file__).parent
+SRC, DIST = ROOT / "src", ROOT / "dist"
+SITE = "https://www.topgunzautopaint.com"
+
+BIZ = {
+    "name": "Top Gunz Autopaint",
+    "phone": "07814 763070",
+    "tel": "+447814763070",
+    "email": "topgunzautopaint@gmail.com",
+    "street": "Unit 7-8 Yeomans Industrial Estate, Wharf Road",
+    "town": "Burton upon Trent",
+    "postcode": "DE14 1PZ",
+    "maps": "https://goo.gl/maps/sgCVFAeivhJ8q6QG7",
+    "facebook": "https://www.facebook.com/topgunzautopaint",
+    "instagram": "https://www.instagram.com/topgunzautopaint",
+}
+
+NAV = [
+    ("body-repairs", "Body repairs"),
+    ("resprays", "Resprays"),
+    ("alloy-wheel-repairs", "Alloy wheels"),
+    ("lease-insurance-repairs", "Lease & insurance"),
+    ("gallery", "Gallery"),
+    ("blog", "Blog"),
+    ("contact", "Contact"),
+]
+
+SERVICES = ["Body repair", "Respray", "Alloy wheel repair", "Lease / insurance repair", "Something else"]
+
+
+def url(path):
+    """Public URL for a page path ('' is the home page)."""
+    return f"{SITE}/{path}" if path else f"{SITE}/"
+
+
+def href(path):
+    """Link used inside the site. Files are flat, so .html links work everywhere,
+    and Netlify's pretty URLs turn them into /path on the live site."""
+    return f"{path}.html" if path else "index.html"
+
+
+BUSINESS_SCHEMA = {
+    "@context": "https://schema.org",
+    "@type": "AutoBodyShop",
+    "@id": f"{SITE}/#business",
+    "name": BIZ["name"],
+    "url": url(""),
+    "telephone": BIZ["tel"],
+    "email": BIZ["email"],
+    "image": f"{SITE}/img/red-door-after.jpg",
+    "logo": f"{SITE}/img/logo.jpg",
+    "hasMap": BIZ["maps"],
+    "address": {
+        "@type": "PostalAddress",
+        "streetAddress": BIZ["street"],
+        "addressLocality": BIZ["town"],
+        "addressRegion": "Staffordshire",
+        "postalCode": BIZ["postcode"],
+        "addressCountry": "GB",
+    },
+    "areaServed": {"@type": "City", "name": "Burton upon Trent"},
+    "openingHoursSpecification": [
+        {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "08:00", "closes": "17:00"},
+        {"@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "08:00", "closes": "12:00"},
+    ],
+    "sameAs": [BIZ["facebook"], BIZ["instagram"]],
+}
+
+
+def quote_form(service="", heading="Free quote", intro="Tell us what needs fixing. We reply within working hours."):
+    opts = "".join(f'<option value="{s}">{s}</option>' for s in SERVICES)
+    data_service = f' data-service="{html.escape(service)}"' if service else ""
+    return f"""<form class="quote" id="quote" name="quote" method="POST" data-netlify="true" netlify-honeypot="bot-field" enctype="multipart/form-data"{data_service}>
+  <input type="hidden" name="form-name" value="quote">
+  <p class="hp"><label>Leave this empty <input name="bot-field"></label></p>
+  <h2>{heading}</h2>
+  <p>{intro}</p>
+  <div class="two"><div><label for="q-name">Name</label><input id="q-name" name="name" autocomplete="name" required></div>
+  <div><label for="q-phone">Phone</label><input id="q-phone" name="phone" type="tel" autocomplete="tel" required></div></div>
+  <label for="q-svc">What do you need?</label>
+  <select id="q-svc" name="service">{opts}</select>
+  <label for="q-reg">Registration (optional)</label>
+  <input id="q-reg" name="registration" autocomplete="off" placeholder="e.g. AB12 CDE">
+  <label for="q-msg">Car and damage (optional)</label>
+  <textarea id="q-msg" name="message" placeholder="e.g. 2016 Corsa, scraped rear bumper"></textarea>
+  <label for="q-photo">Photo of the damage (optional)</label>
+  <input id="q-photo" name="photo" type="file" accept="image/*">
+  <button class="btn fill" type="submit">Send my quote request</button>
+</form>"""
+
+
+NEWSLETTER = """<div class="news">
+  <div><h3>Car care tips, once a month</h3><p>Seasonal paint care, a before and after from the workshop and any offers. No spam, unsubscribe any time.</p></div>
+  <form name="newsletter" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+    <input type="hidden" name="form-name" value="newsletter">
+    <p class="hp"><label>Leave this empty <input name="bot-field"></label></p>
+    <label class="sr" for="n-email">Email address</label>
+    <input id="n-email" type="email" name="email" placeholder="Your email" autocomplete="email" required>
+    <button class="btn" type="submit">Sign up</button>
+  </form>
+</div>"""
+
+REVIEW = """<blockquote class="review">“Very happy with the results! Highly recommend. Good to know there’s a collection and delivery service as well.”<cite>Customer review</cite></blockquote>"""
+
+
+def cta(title="Get your free quote", text="Send a photo of the damage and we will price it for you."):
+    return f"""<section class="ctaband"><div class="wrap">
+  <div><h2>{title}</h2><p>{text}</p></div>
+  <div class="ctas"><a class="btn dark" href="tel:{BIZ['tel']}">Call {BIZ['phone']}</a><a class="btn line" href="sms:{BIZ['tel']}">Text us a photo</a></div>
+</div></section>"""
+
+
+def header(active):
+    cur = ' aria-current="page"'
+    items = "".join(
+        f'<li><a href="{href(p)}"{cur if p == active else ""}>{html.escape(label)}</a></li>'
+        for p, label in NAV
+    )
+    return f"""<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap bar">
+  <a class="logo" href="{href('')}" aria-label="Top Gunz Autopaint home"><b>Top Gunz</b><span>Autopaint</span></a>
+  <nav class="main" id="nav" aria-label="Main"><ul>{items}</ul></nav>
+  <a class="btn fill" href="tel:{BIZ['tel']}">Call {BIZ['phone']}</a>
+  <button class="navbtn" type="button" data-navbtn aria-controls="nav" aria-expanded="false" aria-label="Menu">☰</button>
+</div></header>"""
+
+
+def footer():
+    svc = "".join(f'<li><a href="{href(p)}">{html.escape(l)}</a></li>' for p, l in NAV[:4])
+    more = "".join(f'<li><a href="{href(p)}">{html.escape(l)}</a></li>' for p, l in NAV[4:])
+    return f"""<footer class="site"><div class="wrap">
+  <div class="fgrid">
+    <div><a class="logo" href="{href('')}"><b>Top Gunz</b><span>Autopaint</span></a>
+      <p>Body repairs, resprays and alloy wheel repairs in Burton upon Trent. Lease and insurance work undertaken. Collection and delivery available.</p></div>
+    <div><h3>Services</h3><ul>{svc}</ul></div>
+    <div><h3>More</h3><ul>{more}</ul></div>
+    <div><h3>Visit</h3><p>{BIZ['street']}<br>{BIZ['town']} {BIZ['postcode']}</p>
+      <p>Mon–Fri 8am–5pm<br>Sat 8am–12pm</p>
+      <p><a href="tel:{BIZ['tel']}">{BIZ['phone']}</a><br><a href="mailto:{BIZ['email']}">{BIZ['email']}</a></p></div>
+  </div>
+  <div class="fbase"><span>© <span data-year>{date.today().year}</span> Top Gunz Autopaint, Burton upon Trent</span>
+    <span><a href="{BIZ['facebook']}">Facebook</a> · <a href="{BIZ['instagram']}">Instagram</a></span></div>
+</div></footer>
+<div class="callbar"><a class="btn fill" href="tel:{BIZ['tel']}">Call now</a><a class="btn line" href="{href('contact')}#quote">Free quote</a></div>"""
+
+
+def faq_schema(body):
+    qa = re.findall(r"<details[^>]*>\s*<summary>(.*?)</summary>\s*<p>(.*?)</p>", body, re.S)
+    if not qa:
+        return None
+    strip = lambda s: html.unescape(re.sub(r"<[^>]+>", "", s)).strip()
+    return {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {"@type": "Question", "name": strip(q), "acceptedAnswer": {"@type": "Answer", "text": strip(a)}}
+            for q, a in qa
+        ],
+    }
+
+
+def breadcrumb_schema(meta):
+    trail = [("Home", "")] + [(c[0], c[1]) for c in meta.get("crumbs", [])]
+    return {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {"@type": "ListItem", "position": i + 1, "name": n, "item": url(p)} for i, (n, p) in enumerate(trail)
+        ],
+    }
+
+
+def crumbs_html(meta):
+    trail = [("Home", "")] + [(c[0], c[1]) for c in meta.get("crumbs", [])]
+    parts = []
+    for i, (n, p) in enumerate(trail):
+        last = i == len(trail) - 1
+        parts.append(f'<span aria-current="page">{html.escape(n)}</span>' if last else f'<a href="{href(p)}">{html.escape(n)}</a>')
+    return '<nav class="crumbs" aria-label="Breadcrumb">' + "<span>›</span>".join(parts) + "</nav>"
+
+
+@lru_cache(maxsize=None)
+def image_size(rel):
+    """Real pixel size of an image in dist/, so <img> tags reserve their space (no layout jump)."""
+    try:
+        from PIL import Image
+        with Image.open(DIST / rel) as im:
+            return im.size
+    except Exception:
+        return None
+
+
+def add_image_sizes(page):
+    def fix(m):
+        tag = m.group(0)
+        src = re.search(r'src="(img/[^"]+)"', tag)
+        size = src and image_size(src.group(1))
+        if not size:
+            return tag
+        tag = re.sub(r'\s(width|height)="\d+"', "", tag)
+        return tag[:-1].rstrip() + f' width="{size[0]}" height="{size[1]}">'
+    return re.sub(r"<img\b[^>]*>", fix, page)
+
+
+def build_page(src_file):
+    raw = src_file.read_text(encoding="utf-8")
+    m = re.match(r"\s*<!--meta\s*(\{.*?\})\s*-->\s*", raw, re.S)
+    if not m:
+        raise SystemExit(f"{src_file.name}: missing <!--meta {{...}} --> header")
+    meta = json.loads(m.group(1))
+    body = raw[m.end():]
+    path = meta["path"]
+
+    body = body.replace("{{NEWSLETTER}}", NEWSLETTER).replace("{{REVIEW}}", REVIEW)
+    body = re.sub(r"\{\{CRUMBS\}\}", lambda _: crumbs_html(meta), body)
+    body = re.sub(r"\{\{QUOTE_FORM(?::([^}]*))?\}\}", lambda mm: quote_form(mm.group(1) or ""), body)
+    body = re.sub(r"\{\{CTA(?::([^|}]*)\|([^}]*))?\}\}", lambda mm: cta(mm.group(1), mm.group(2)) if mm.group(1) else cta(), body)
+
+    schemas = [BUSINESS_SCHEMA]
+    if path and not meta.get("noindex"):
+        schemas.append(breadcrumb_schema(meta))
+    if (faq := faq_schema(body)):
+        schemas.append(faq)
+    if meta.get("article"):
+        a = meta["article"]
+        schemas.append({
+            "@context": "https://schema.org",
+            "@type": "BlogPosting",
+            "headline": a["headline"],
+            "description": meta["description"],
+            "image": f"{SITE}/{meta.get('og', 'img/red-door-after.jpg')}",
+            "datePublished": a["date"],
+            "dateModified": a.get("modified", a["date"]),
+            "author": {"@type": "Organization", "name": BIZ["name"]},
+            "publisher": {"@id": f"{SITE}/#business"},
+            "mainEntityOfPage": url(path),
+        })
+    if meta.get("service"):
+        schemas.append({
+            "@context": "https://schema.org",
+            "@type": "Service",
+            "name": meta["service"],
+            "serviceType": meta["service"],
+            "provider": {"@id": f"{SITE}/#business"},
+            "areaServed": {"@type": "City", "name": "Burton upon Trent"},
+        })
+
+    og = meta.get("og", "img/red-door-after.jpg")
+    robots = '<meta name="robots" content="noindex">\n' if meta.get("noindex") else ""
+    page = f"""<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{html.escape(meta['title'])}</title>
+<meta name="description" content="{html.escape(meta['description'])}">
+{robots}<link rel="canonical" href="{url(path)}">
+<meta property="og:type" content="{'article' if meta.get('article') else 'website'}">
+<meta property="og:site_name" content="Top Gunz Autopaint">
+<meta property="og:title" content="{html.escape(meta.get('og_title', meta['title']))}">
+<meta property="og:description" content="{html.escape(meta['description'])}">
+<meta property="og:url" content="{url(path)}">
+<meta property="og:image" content="{SITE}/{og}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<script type="application/ld+json">{json.dumps(schemas if len(schemas) > 1 else schemas[0], ensure_ascii=False)}</script>
+</head>
+<body>
+{header(meta.get('nav', path))}
+<main id="main">
+{body.strip()}
+</main>
+{footer()}
+<script src="js/site.js"></script>
+</body>
+</html>
+"""
+    out = DIST / f"{path or 'index'}.html"
+    out.write_text(add_image_sizes(page), encoding="utf-8")
+    return meta
+
+
+def main():
+    pages = [build_page(f) for f in sorted(SRC.glob("*.html"))]
+    today = date.today().isoformat()
+    urls = "".join(
+        f"  <url><loc>{url(m['path'])}</loc><lastmod>{m.get('article', {}).get('modified', m.get('article', {}).get('date', today))}</lastmod></url>\n"
+        for m in sorted(pages, key=lambda m: m["path"]) if not m.get("noindex")
+    )
+    (DIST / "sitemap.xml").write_text(
+        f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n', encoding="utf-8")
+    (DIST / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n", encoding="utf-8")
+    # Old Wix URLs -> new pages (301 keeps any Google ranking they had).
+    # The old site's only separate page was /top-gunz-vidz; its other menu items were anchors on the home page.
+    (DIST / "_redirects").write_text("/top-gunz-vidz   /gallery   301\n", encoding="utf-8")
+    print(f"Built {len(pages)} pages into {DIST}")
+
+
+if __name__ == "__main__":
+    main()
