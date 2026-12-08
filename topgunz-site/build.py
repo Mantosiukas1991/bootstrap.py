@@ -170,6 +170,13 @@ NEWSLETTER = """<div class="news">
   </form>
 </div>"""
 
+def review_quote(name):
+    """{{QUOTE:Keith S.}}: one of the real Google reviews in REVIEWS, word for word."""
+    text = dict(REVIEWS)[name.strip()]
+    return (f'<blockquote class="pquote"><p>{html.escape(text)}</p>'
+            f'<cite>{html.escape(name.strip())}, Google review</cite></blockquote>')
+
+
 def map_block():
     """Google Map of the workshop. The live site swaps the preview picture for the
     interactive map (js/site.js); previews that block other sites keep the picture."""
@@ -359,6 +366,7 @@ def build_page(src_file):
     path = meta["path"]
 
     body = body.replace("{{SOCIAL}}", social_links())
+    body = re.sub(r"\{\{QUOTE:([^}]*)\}\}", lambda mm: review_quote(mm.group(1)), body)
     body = body.replace("{{MAP}}", map_block()).replace("{{WAICON}}", WA_ICON)
     body = re.sub(r"\{\{WA(?::([^}]*))?\}\}", lambda mm: html.escape(wa_url(mm.group(1) or "")), body)
     body = body.replace("{{REVIEWS}}", reviews_block())

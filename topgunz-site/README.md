@@ -48,7 +48,7 @@ Shared parts live in `build.py`, so they only need changing once:
 - the menu: `NAV`
 - the quote form, newsletter box, review and green call-to-action band
 
-In a page, these placeholders are filled in by the build: `{{QUOTE_FORM}}` (or `{{QUOTE_FORM:Respray}}` to preselect a service), `{{NEWSLETTER}}`, `{{REVIEWS}}`, `{{CTA}}` (or `{{CTA:Title|Text}}`, or `{{CTA:Title|Text|Respray}}` to name the service in the WhatsApp message), `{{WA}}` / `{{WA:Respray}}` (a WhatsApp link), `{{WAICON}}` (the WhatsApp icon), `{{MAP}}` (Google Map of the workshop with directions buttons) and `{{CRUMBS}}`.
+In a page, these placeholders are filled in by the build: `{{QUOTE_FORM}}` (or `{{QUOTE_FORM:Respray}}` to preselect a service), `{{NEWSLETTER}}`, `{{REVIEWS}}`, `{{CTA}}` (or `{{CTA:Title|Text}}`, or `{{CTA:Title|Text|Respray}}` to name the service in the WhatsApp message), `{{WA}}` / `{{WA:Respray}}` (a WhatsApp link), `{{WAICON}}` (the WhatsApp icon), `{{QUOTE:Keith S.}}` (one of the Google reviews in `REVIEWS`, word for word), `{{MAP}}` (Google Map of the workshop with directions buttons) and `{{CRUMBS}}`.
 
 WhatsApp is the main call to action, because it is the quickest way for customers to send photos. Every WhatsApp button opens a chat with 07814 763070 (`whatsapp` in `BIZ`) with a message already typed, for example "Hi Top Gunz, I'd like a free quote for a respray. Here's a photo of the damage:", so the customer only has to attach the photo. Calling is the second button everywhere. On phones a bar at the bottom of the screen has WhatsApp and Call; on larger screens a round WhatsApp button stays in the bottom-right corner.
 
