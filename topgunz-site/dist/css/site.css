@@ -215,6 +215,16 @@ a.card:hover .more{text-decoration:underline}
 .mapcard div{position:relative}
 
 /* footer */
+/* google review strip (above footer, every page) */
+.greview{background:var(--c);border-top:3px solid var(--g)}
+.greview .wrap{display:flex;align-items:center;gap:20px 28px;padding-block:28px;flex-wrap:wrap}
+.glogo{width:48px;height:48px;flex:none;background:#fff;border-radius:50%;padding:8px}
+.gtext{flex:1 1 360px}
+.greview h2{font-size:clamp(20px,2.4vw,28px);margin:0 0 4px}
+.greview h2 span{color:var(--g)}
+.greview p{margin:0;color:#ddd}
+.stars{color:var(--g);letter-spacing:2px;margin-right:6px}
+@media(max-width:600px){.greview .btn{width:100%}}
 footer.site{border-top:1px solid var(--line);padding:48px 0 110px;color:#9a9a9a;font-size:15px}
 .fgrid{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:28px}
 .fgrid .logo{display:inline-flex;margin-bottom:12px}

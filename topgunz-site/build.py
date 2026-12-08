@@ -30,6 +30,10 @@ BIZ = {
     "town": "Burton upon Trent",
     "postcode": "DE14 1PZ",
     "maps": "https://goo.gl/maps/sgCVFAeivhJ8q6QG7",
+    # Link for the "Leave us a Google review" button. Swap in the direct review link from
+    # Google Business Profile (Home → "Ask for reviews" → copy link, looks like https://g.page/r/.../review)
+    # so customers land straight on the review box. Until then it opens the Google Maps listing.
+    "google_review": "https://goo.gl/maps/sgCVFAeivhJ8q6QG7",
     "facebook": "https://www.facebook.com/topgunzautopaint",
     "instagram": "https://www.instagram.com/topgunzautopaint",
 }
@@ -147,7 +151,13 @@ def header(active):
 def footer():
     svc = "".join(f'<li><a href="{href(p)}">{html.escape(l)}</a></li>' for p, l in NAV[:4])
     more = "".join(f'<li><a href="{href(p)}">{html.escape(l)}</a></li>' for p, l in NAV[4:])
-    return f"""<footer class="site"><div class="wrap">
+    return f"""<section class="greview" aria-labelledby="greview-h"><div class="wrap">
+  <svg class="glogo" viewBox="0 0 48 48" aria-hidden="true"><path fill="#4285F4" d="M45.1 24.5c0-1.6-.1-3.1-.4-4.5H24v8.5h11.8c-.5 2.8-2.1 5.1-4.4 6.7v5.5h7.1c4.2-3.8 6.6-9.5 6.6-16.2z"/><path fill="#34A853" d="M24 46c5.9 0 10.9-2 14.5-5.3l-7.1-5.5c-2 1.3-4.5 2.1-7.4 2.1-5.7 0-10.5-3.8-12.2-9H4.5v5.7C8.1 41.1 15.5 46 24 46z"/><path fill="#FBBC05" d="M11.8 28.3c-.4-1.3-.7-2.7-.7-4.3s.3-3 .7-4.3V14H4.5C3 17 2 20.4 2 24s1 7 2.5 10l7.3-5.7z"/><path fill="#EA4335" d="M24 10.7c3.2 0 6.1 1.1 8.4 3.3l6.3-6.3C34.9 4.2 29.9 2 24 2 15.5 2 8.1 6.9 4.5 14l7.3 5.7c1.7-5.2 6.5-9 12.2-9z"/></svg>
+  <div class="gtext"><h2 id="greview-h">Happy with your repair? <span>Leave us a Google review</span></h2>
+    <p><span class="stars" aria-hidden="true">★★★★★</span> It only takes a minute and helps other drivers in Burton find us.</p></div>
+  <a class="btn fill" href="{BIZ['google_review']}">Review us on Google</a>
+</div></section>
+<footer class="site"><div class="wrap">
   <div class="fgrid">
     <div><a class="logo" href="{href('')}"><b>Top Gunz</b><span>Autopaint</span></a>
       <p>Body repairs, resprays and alloy wheel repairs in Burton upon Trent. Lease and insurance work undertaken. Collection and delivery available.</p></div>
