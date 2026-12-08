@@ -14,21 +14,67 @@
     document.addEventListener('keydown', e => { if (e.key === 'Escape') set(false); });
   }
 
-  // Forms (quote, callback, newsletter)
+  // Forms (quote, newsletter)
+  const PHONE = '07814 763070';
   for (const f of document.querySelectorAll('form[data-netlify]')) {
+    const isNews = f.getAttribute('name') === 'newsletter';
+    const done = (text, link) => {
+      const p = document.createElement('div');
+      p.className = 'form-done'; p.setAttribute('role', 'status');
+      const t = document.createElement('p'); t.textContent = text; p.append(t);
+      if (link) p.append(link);
+      f.replaceWith(p);
+    };
+
+    // Quote form: WhatsApp first, email second.
+    const waBtn = f.querySelector('[data-via-wa]');
+    const emailBtn = f.querySelector('[data-via-email]');
+    const emailPart = f.querySelector('[data-byemail]');
+    const phone = f.querySelector('input[name=phone]');
+    if (f.dataset.wa && waBtn && emailPart) {
+      waBtn.hidden = false;
+      emailPart.hidden = true;
+      phone.required = false;
+      emailBtn.textContent = 'No WhatsApp? Send by email instead';
+      emailBtn.formNoValidate = true; // reveal the email fields first; checked on send below
+    }
+
     f.addEventListener('submit', async e => {
       e.preventDefault();
+      const via = e.submitter && e.submitter.value;
+
+      if (via === 'whatsapp') {
+        if (!f.checkValidity()) { f.reportValidity(); return; }
+        const v = n => (f.elements[n] && f.elements[n].value || '').trim();
+        const lines = ["Hi Top Gunz, I'd like a free quote.", 'Name: ' + v('name'), 'Service: ' + v('service')];
+        if (v('registration')) lines.push('Registration: ' + v('registration').toUpperCase());
+        if (v('message')) lines.push('Car and damage: ' + v('message'));
+        lines.push("I'll send photos of the damage in this chat.");
+        const url = 'https://wa.me/' + f.dataset.wa + '?text=' + encodeURIComponent(lines.join('\n'));
+        // Phones: open the WhatsApp app in this tab. Computers: WhatsApp Web in a new tab.
+        if (matchMedia('(pointer:coarse)').matches) location.href = url;
+        else window.open(url, '_blank', 'noopener');
+        const a = document.createElement('a');
+        a.className = 'btn fill wa'; a.href = url; a.target = '_blank'; a.rel = 'noopener';
+        a.innerHTML = waBtn.innerHTML.replace('Send on WhatsApp', 'Open WhatsApp again');
+        done('WhatsApp should now be open with your message to us. Press send, then add photos of the damage in the chat. If it did not open, use the button below or message us on ' + PHONE + '.', a);
+        return;
+      }
+
+      // Email route: first click shows the phone and photo fields.
+      if (emailPart && emailPart.hidden) {
+        emailPart.hidden = false;
+        phone.required = true;
+        emailBtn.textContent = 'Send by email';
+        emailBtn.classList.replace('line', 'fill');
+        phone.focus();
+        return;
+      }
       if (!f.checkValidity()) { f.reportValidity(); return; }
-      const isNews = f.getAttribute('name') === 'newsletter';
-      const done = text => {
-        const p = document.createElement('p');
-        p.className = 'form-done'; p.setAttribute('role', 'status'); p.textContent = text;
-        f.replaceWith(p);
-      };
       const ok = isNews ? 'You are on the list. Thanks for signing up.'
                         : 'Thanks, your request is in. We will get back to you within working hours.';
       if (!LIVE) { done(ok + ' (Preview: nothing was sent.)'); return; }
-      const btn = f.querySelector('[type=submit]');
+      const btn = e.submitter || f.querySelector('[type=submit]');
       btn.disabled = true;
       try {
         const res = await fetch('/', { method: 'POST', body: new FormData(f) });
@@ -38,7 +84,7 @@
         btn.disabled = false;
         let err = f.querySelector('.form-err');
         if (!err) { err = document.createElement('p'); err.className = 'form-err'; err.setAttribute('role', 'alert'); f.append(err); }
-        err.textContent = 'That did not send. Please call or text 07814 763070 instead.';
+        err.textContent = 'That did not send. Please WhatsApp or call us on ' + PHONE + ' instead.';
       }
     });
   }

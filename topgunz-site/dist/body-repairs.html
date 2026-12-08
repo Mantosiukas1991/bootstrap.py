@@ -70,23 +70,26 @@
     <h2>Insurance or lease return?</h2>
     <p>We take on insurance and lease work. See <a href="lease-insurance-repairs.html">lease and insurance repairs</a> for how that works, or just mention it when you ask for a quote.</p>
   </div>
-  <aside><form class="quote" id="quote" name="quote" method="POST" data-netlify="true" netlify-honeypot="bot-field" enctype="multipart/form-data" data-service="Body repair">
+  <aside><form class="quote" id="quote" name="quote" method="POST" data-netlify="true" netlify-honeypot="bot-field" enctype="multipart/form-data" data-wa="447814763070" data-service="Body repair">
   <input type="hidden" name="form-name" value="quote">
   <p class="hp"><label>Leave this empty <input name="bot-field"></label></p>
   <h2>Free quote</h2>
-  <p>Tell us what needs fixing. We reply within working hours.</p>
-  <p class="waquick"><svg class="waicon" viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 6.9L3 29l6.5-2c1.9 1 4.1 1.6 6.5 1.6 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.3c-2.1 0-4.1-.6-5.8-1.7l-.4-.3-3.9 1.2 1.2-3.7-.3-.4c-1.2-1.7-1.8-3.6-1.8-5.6C5 9.9 9.9 5.2 16 5.2s11 4.7 11 10.6-4.9 10.5-11 10.5zm6-7.8c-.3-.2-2-1-2.3-1.1-.3-.1-.5-.2-.8.2-.2.3-.9 1.1-1 1.3-.2.2-.4.3-.7.1-.3-.2-1.4-.5-2.7-1.7-1-.9-1.7-2-1.9-2.3-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.5c-.3-.7-.5-.6-.8-.6h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.2-1.2 2.9s1.2 3.4 1.4 3.6c.2.2 2.4 3.7 5.9 5.2 3 1.2 3.6.9 4.2.9.7-.1 2-.8 2.3-1.6.3-.8.3-1.5.2-1.6-.1-.1-.3-.2-.6-.4z"/></svg><span>Quicker on your phone? <a href="https://wa.me/447814763070?text=Hi%20Top%20Gunz%2C%20I%27d%20like%20a%20free%20quote%20for%20a%20body%20repair.%20Here%27s%20a%20photo%20of%20the%20damage%3A">WhatsApp us a photo</a></span></p>
-  <div class="two"><div><label for="q-name">Name</label><input id="q-name" name="name" autocomplete="name" required></div>
-  <div><label for="q-phone">Phone</label><input id="q-phone" name="phone" type="tel" autocomplete="tel" required></div></div>
+  <p>Fill this in and tap <b>Send on WhatsApp</b>. Your details open in a WhatsApp chat with us, ready to send. Then add photos of the damage in the chat.</p>
+  <label for="q-name">Name</label><input id="q-name" name="name" autocomplete="name" required>
   <label for="q-svc">What do you need?</label>
   <select id="q-svc" name="service"><option value="Body repair">Body repair</option><option value="Respray">Respray</option><option value="Alloy wheel repair">Alloy wheel repair</option><option value="Lease / insurance repair">Lease / insurance repair</option><option value="Something else">Something else</option></select>
   <label for="q-reg">Registration (optional)</label>
   <input id="q-reg" name="registration" autocomplete="off" placeholder="e.g. AB12 CDE">
   <label for="q-msg">Car and damage (optional)</label>
   <textarea id="q-msg" name="message" placeholder="e.g. 2016 Corsa, scraped rear bumper"></textarea>
-  <label for="q-photo">Photo of the damage (optional)</label>
-  <input id="q-photo" name="photo" type="file" accept="image/*">
-  <button class="btn fill" type="submit">Send my quote request</button>
+  <div class="byemail" data-byemail>
+    <p class="byemail-note">Sending by email: add your phone number so we can call you back, and a photo if you have one.</p>
+    <label for="q-phone">Phone</label><input id="q-phone" name="phone" type="tel" autocomplete="tel" required>
+    <label for="q-photo">Photo of the damage (optional)</label>
+    <input id="q-photo" name="photo" type="file" accept="image/*">
+  </div>
+  <button class="btn fill wa" type="submit" name="via" value="whatsapp" data-via-wa hidden><svg class="waicon" viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 6.9L3 29l6.5-2c1.9 1 4.1 1.6 6.5 1.6 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.3c-2.1 0-4.1-.6-5.8-1.7l-.4-.3-3.9 1.2 1.2-3.7-.3-.4c-1.2-1.7-1.8-3.6-1.8-5.6C5 9.9 9.9 5.2 16 5.2s11 4.7 11 10.6-4.9 10.5-11 10.5zm6-7.8c-.3-.2-2-1-2.3-1.1-.3-.1-.5-.2-.8.2-.2.3-.9 1.1-1 1.3-.2.2-.4.3-.7.1-.3-.2-1.4-.5-2.7-1.7-1-.9-1.7-2-1.9-2.3-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.5c-.3-.7-.5-.6-.8-.6h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.2-1.2 2.9s1.2 3.4 1.4 3.6c.2.2 2.4 3.7 5.9 5.2 3 1.2 3.6.9 4.2.9.7-.1 2-.8 2.3-1.6.3-.8.3-1.5.2-1.6-.1-.1-.3-.2-.6-.4z"/></svg>Send on WhatsApp</button>
+  <button class="btn line" type="submit" name="via" value="email" data-via-email>Send my quote request</button>
 </form></aside>
 </div></section>
 

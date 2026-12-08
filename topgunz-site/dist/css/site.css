@@ -47,9 +47,6 @@ nav.main a:hover,nav.main a[aria-current=page]{color:var(--g)}
 .hphone{display:none;margin-left:auto;color:#ddd;font-weight:700;text-decoration:none;white-space:nowrap}.hphone:hover{color:var(--g)}
 /* WhatsApp: the main way to send photos of the damage */
 .waicon{width:1.25em;height:1.25em;flex:none}
-.waquick{display:flex;align-items:center;gap:10px;background:rgba(40,207,10,.1);border:1px solid rgba(40,207,10,.35);border-radius:12px;padding:10px 12px;font-size:15px}
-.waquick .waicon{color:var(--g);width:24px;height:24px}
-.waquick a{color:var(--g);font-weight:800}
 .wafloat{position:fixed;right:22px;bottom:22px;z-index:30;display:flex;align-items:center;gap:10px;padding:0 20px 0 16px;height:56px;border-radius:999px;background:var(--g);color:#000;font-weight:800;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.45)}
 .wafloat:hover{background:var(--g-hover)}.wafloat .waicon{width:28px;height:28px}
 .navbtn{display:none;margin-left:auto;background:none;border:2px solid #444;color:#fff;border-radius:10px;width:48px;height:44px;font-size:20px;cursor:pointer}
@@ -81,6 +78,10 @@ textarea{min-height:96px;resize:vertical}
 input[type=file]{padding:9px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .quote .btn[type=submit]{width:100%;margin-top:16px}
+.quote .btn[data-via-wa]+.btn{margin-top:10px;min-height:44px;font-size:15px}
+.quote [hidden]{display:none!important}
+.byemail-note{margin:16px 0 0;padding-top:14px;border-top:1px solid #474646;color:var(--mut);font-size:14px}
+.form-done p{margin:0}.form-done .btn{margin-top:12px}
 .form-done{background:var(--g-dark);border:1px solid var(--g);border-radius:12px;padding:18px;color:#d9ffd0;margin:0}
 .form-err{color:#ff9b9b;font-size:15px}
 .hp{display:none}

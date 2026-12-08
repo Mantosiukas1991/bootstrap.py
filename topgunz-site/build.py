@@ -129,26 +129,33 @@ BUSINESS_SCHEMA = {
 }
 
 
-def quote_form(service="", heading="Free quote", intro="Tell us what needs fixing. We reply within working hours."):
+def quote_form(service="", heading="Free quote", intro="Fill this in and tap <b>Send on WhatsApp</b>. Your details open in a WhatsApp chat with us, ready to send. Then add photos of the damage in the chat."):
+    """Quote form. Main button: opens WhatsApp with the details typed into a message to the
+    garage (js/site.js); the customer presses send and attaches photos in the chat.
+    Second button: the same form by email through Netlify Forms, with phone and photo upload.
+    Without JavaScript it is a normal Netlify form."""
     opts = "".join(f'<option value="{s}">{s}</option>' for s in SERVICES)
     data_service = f' data-service="{html.escape(service)}"' if service else ""
-    return f"""<form class="quote" id="quote" name="quote" method="POST" data-netlify="true" netlify-honeypot="bot-field" enctype="multipart/form-data"{data_service}>
+    return f"""<form class="quote" id="quote" name="quote" method="POST" data-netlify="true" netlify-honeypot="bot-field" enctype="multipart/form-data" data-wa="{BIZ['whatsapp']}"{data_service}>
   <input type="hidden" name="form-name" value="quote">
   <p class="hp"><label>Leave this empty <input name="bot-field"></label></p>
   <h2>{heading}</h2>
   <p>{intro}</p>
-  <p class="waquick">{WA_ICON}<span>Quicker on your phone? <a href="{html.escape(wa_url(service))}">WhatsApp us a photo</a></span></p>
-  <div class="two"><div><label for="q-name">Name</label><input id="q-name" name="name" autocomplete="name" required></div>
-  <div><label for="q-phone">Phone</label><input id="q-phone" name="phone" type="tel" autocomplete="tel" required></div></div>
+  <label for="q-name">Name</label><input id="q-name" name="name" autocomplete="name" required>
   <label for="q-svc">What do you need?</label>
   <select id="q-svc" name="service">{opts}</select>
   <label for="q-reg">Registration (optional)</label>
   <input id="q-reg" name="registration" autocomplete="off" placeholder="e.g. AB12 CDE">
   <label for="q-msg">Car and damage (optional)</label>
   <textarea id="q-msg" name="message" placeholder="e.g. 2016 Corsa, scraped rear bumper"></textarea>
-  <label for="q-photo">Photo of the damage (optional)</label>
-  <input id="q-photo" name="photo" type="file" accept="image/*">
-  <button class="btn fill" type="submit">Send my quote request</button>
+  <div class="byemail" data-byemail>
+    <p class="byemail-note">Sending by email: add your phone number so we can call you back, and a photo if you have one.</p>
+    <label for="q-phone">Phone</label><input id="q-phone" name="phone" type="tel" autocomplete="tel" required>
+    <label for="q-photo">Photo of the damage (optional)</label>
+    <input id="q-photo" name="photo" type="file" accept="image/*">
+  </div>
+  <button class="btn fill wa" type="submit" name="via" value="whatsapp" data-via-wa hidden>{WA_ICON}Send on WhatsApp</button>
+  <button class="btn line" type="submit" name="via" value="email" data-via-email>Send my quote request</button>
 </form>"""
 
 
