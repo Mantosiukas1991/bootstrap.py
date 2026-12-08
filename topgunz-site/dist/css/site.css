@@ -280,6 +280,10 @@ footer.site{border-top:1px solid var(--line);padding:48px 0 110px;color:#9a9a9a;
 .fgrid a{text-decoration:none;color:#ccc;overflow-wrap:anywhere}.fgrid a:hover{color:var(--g)}
 .fbase{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:36px;padding-top:20px;border-top:1px solid var(--line);font-size:14px}
 .callbar{display:none}
+.social{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.social a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid #444;border-radius:999px;color:#fff;font-weight:700;text-decoration:none}
+.social a:hover{border-color:var(--g);color:var(--g)}
+.social svg{width:20px;height:20px;flex:none}
 
 @media(max-width:1180px){
   .hphone{display:inline;margin-left:auto}
