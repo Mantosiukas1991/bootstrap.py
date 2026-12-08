@@ -233,7 +233,7 @@ def header(active):
     )
     return f"""<a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="wrap bar">
-  <a class="logo" href="{href('')}" aria-label="Top Gunz Autopaint home"><b>Top Gunz</b><span>Autopaint</span></a>
+  <a class="logo" href="{href('')}"><img src="img/logo-wordmark.webp" alt="Top Gunz Autopaint home" width="480" height="108"></a>
   <nav class="main" id="nav" aria-label="Main"><ul>{items}</ul></nav>
   <a class="hphone" href="tel:{BIZ['tel']}">{BIZ['phone']}</a>
   {wa_btn(label="WhatsApp a photo")}
@@ -267,7 +267,7 @@ def footer():
 </div></section>
 <footer class="site"><div class="wrap">
   <div class="fgrid">
-    <div><a class="logo" href="{href('')}"><b>Top Gunz</b><span>Autopaint</span></a>
+    <div><a class="logo emblem" href="{href('')}"><img src="img/logo-emblem.webp" alt="Top Gunz Autopaint home" width="440" height="407" loading="lazy"></a>
       <p>Body repairs, resprays and alloy wheel repairs in Burton upon Trent. Lease and insurance work undertaken. Collection and delivery available.</p>
       {social_links()}</div>
     <div><h3>Services</h3><ul>{svc}</ul></div>
@@ -408,7 +408,8 @@ def build_page(src_file):
 <meta property="og:image" content="{SITE}/{og}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#000000">
-<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="img/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css">

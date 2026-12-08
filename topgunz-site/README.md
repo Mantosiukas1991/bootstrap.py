@@ -54,6 +54,16 @@ WhatsApp is the main call to action, because it is the quickest way for customer
 
 The map is pinned to the "Top Gunz Autopaint" Google listing (`map_embed`, `lat`, `lng` in `BIZ`). On the live site it loads the interactive Google Map; in previews that block other sites it shows `img/map.jpg` instead.
 
+### Logo
+
+The client's logo (`brand/logo-original.jpg`) was cut out of its background along its white outline (`brand/logo-cutout.png`). The site uses:
+- `img/logo-wordmark.webp`: the "Top Gunz Autopaint" lettering in the header
+- `img/logo-emblem.webp`: the full logo with the crossed spray guns, in the footer
+- `img/favicon-32.png` and `img/apple-touch-icon.png`: the spray guns, for browser tabs and phone home screens
+- `img/logo.jpg`: square logo on black, given to Google in the structured data
+
+If the client has the logo as a vector file (SVG, AI or EPS) or a PNG with a transparent background, swap it in for sharper results.
+
 ### Adding a blog post
 
 Copy one of the article files in `src/`, change the `path`, `title`, `description`, `crumbs` and `article.date` in its header, write the post, add a card for it to `src/blog.html` (and the homepage if you like), then run the build. The sitemap updates by itself.
