@@ -38,6 +38,11 @@ BIZ = {
     # Link for the "Leave us a Google review" button. Swap in the direct review link from
     # Google Business Profile (Home → "Ask for reviews" → copy link, looks like https://g.page/r/.../review)
     # so customers land straight on the review box. Until then it opens the Google Maps listing.
+    # Google rating shown in the review strip. Copy these from the Google listing now and then;
+    # they do not update by themselves. Set google_rating to "" to hide the rating line.
+    # (Last checked 8 Dec 2026: 4.6 from 14 reviews.)
+    "google_rating": "4.6",
+    "google_review_count": 14,
     "google_review": "https://www.google.com/maps/search/?api=1&query=Top+Gunz+Autopaint%2C+Wharf+Rd%2C+Burton-on-Trent+DE14+1PZ",
     "facebook": "https://www.facebook.com/topgunzautopaint",
     "instagram": "https://www.instagram.com/topgunzautopaint",
@@ -169,13 +174,28 @@ def header(active):
 </div></header>"""
 
 
+def rating_line():
+    """'4.6 ★★★★★ from 14 Google reviews', with the stars filled to the real rating.
+    Deliberately not added to structured data: Google does not allow a business to mark up
+    its own Google rating, and doing so can get the site's rich results removed."""
+    r = BIZ.get("google_rating")
+    if not r:
+        return ""
+    n = BIZ["google_review_count"]
+    pct = round(float(r) / 5 * 100)
+    return (f'<p class="grating"><a href="{html.escape(BIZ["maps"])}">'
+            f'<b>{r}</b><span class="stars" style="--fill:{pct}%" aria-hidden="true"></span>'
+            f'<span>from {n} Google review{"s" if n != 1 else ""}</span>'
+            f'<span class="sr">Rated {r} out of 5 from {n} Google reviews</span></a></p>')
+
+
 def footer():
     svc = "".join(f'<li><a href="{href(p)}">{html.escape(l)}</a></li>' for p, l in NAV[:4])
     more = "".join(f'<li><a href="{href(p)}">{html.escape(l)}</a></li>' for p, l in NAV[4:])
     return f"""<section class="greview" aria-labelledby="greview-h"><div class="wrap">
   <svg class="glogo" viewBox="0 0 48 48" aria-hidden="true"><path fill="#4285F4" d="M45.1 24.5c0-1.6-.1-3.1-.4-4.5H24v8.5h11.8c-.5 2.8-2.1 5.1-4.4 6.7v5.5h7.1c4.2-3.8 6.6-9.5 6.6-16.2z"/><path fill="#34A853" d="M24 46c5.9 0 10.9-2 14.5-5.3l-7.1-5.5c-2 1.3-4.5 2.1-7.4 2.1-5.7 0-10.5-3.8-12.2-9H4.5v5.7C8.1 41.1 15.5 46 24 46z"/><path fill="#FBBC05" d="M11.8 28.3c-.4-1.3-.7-2.7-.7-4.3s.3-3 .7-4.3V14H4.5C3 17 2 20.4 2 24s1 7 2.5 10l7.3-5.7z"/><path fill="#EA4335" d="M24 10.7c3.2 0 6.1 1.1 8.4 3.3l6.3-6.3C34.9 4.2 29.9 2 24 2 15.5 2 8.1 6.9 4.5 14l7.3 5.7c1.7-5.2 6.5-9 12.2-9z"/></svg>
   <div class="gtext"><h2 id="greview-h">Happy with your repair? <span>Leave us a Google review</span></h2>
-    <p><span class="stars" aria-hidden="true">★★★★★</span> It only takes a minute and helps other drivers in Burton find us.</p></div>
+    {rating_line()}<p class="gnote">It only takes a minute and helps other drivers in Burton find us.</p></div>
   <a class="btn fill" href="{BIZ['google_review']}">Review us on Google</a>
 </div></section>
 <footer class="site"><div class="wrap">
