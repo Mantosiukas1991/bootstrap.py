@@ -4,7 +4,7 @@
 Each page's content lives in src/<name>.html and starts with a JSON header:
     <!--meta {"title": "...", "description": "...", ...} -->
 This script wraps it in the shared head, header, footer and call bar, fills in
-the {{QUOTE_FORM}}, {{NEWSLETTER}}, {{CTA}}, {{REVIEW}} and {{MAP}} placeholders, adds
+the {{QUOTE_FORM}}, {{NEWSLETTER}}, {{CTA}}, {{WA}}, {{WAICON}}, {{REVIEW}} and {{MAP}} placeholders, adds
 structured data (business, breadcrumbs, FAQ, blog posts) and writes dist/<name>.html,
 plus sitemap.xml, robots.txt and _redirects.
 
@@ -14,6 +14,7 @@ import html
 import json
 from functools import lru_cache
 import re
+from urllib.parse import quote as urlquote
 from datetime import date
 from pathlib import Path
 
@@ -25,6 +26,8 @@ BIZ = {
     "name": "Top Gunz Autopaint",
     "phone": "07814 763070",
     "tel": "+447814763070",
+    # WhatsApp number in international form without + or spaces, for wa.me links
+    "whatsapp": "447814763070",
     "email": "topgunzautopaint@gmail.com",
     "street": "Unit 7-8 Yeomans Industrial Estate, Wharf Road",
     "town": "Burton upon Trent",
@@ -57,6 +60,22 @@ NAV = [
     ("blog", "Blog"),
     ("contact", "Contact"),
 ]
+
+WA_ICON = '<svg class="waicon" viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 6.9L3 29l6.5-2c1.9 1 4.1 1.6 6.5 1.6 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.3c-2.1 0-4.1-.6-5.8-1.7l-.4-.3-3.9 1.2 1.2-3.7-.3-.4c-1.2-1.7-1.8-3.6-1.8-5.6C5 9.9 9.9 5.2 16 5.2s11 4.7 11 10.6-4.9 10.5-11 10.5zm6-7.8c-.3-.2-2-1-2.3-1.1-.3-.1-.5-.2-.8.2-.2.3-.9 1.1-1 1.3-.2.2-.4.3-.7.1-.3-.2-1.4-.5-2.7-1.7-1-.9-1.7-2-1.9-2.3-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.5c-.3-.7-.5-.6-.8-.6h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.2-1.2 2.9s1.2 3.4 1.4 3.6c.2.2 2.4 3.7 5.9 5.2 3 1.2 3.6.9 4.2.9.7-.1 2-.8 2.3-1.6.3-.8.3-1.5.2-1.6-.1-.1-.3-.2-.6-.4z"/></svg>'
+
+
+def wa_url(service=""):
+    """wa.me link that opens a WhatsApp chat with the shop and a message already typed,
+    so the customer only has to attach the photo and press send."""
+    s = service.strip().lower()
+    what = f" for {'an' if s[:1] in 'aeiou' else 'a'} {s}" if s and s != "something else" else ""
+    msg = f"Hi Top Gunz, I'd like a free quote{what}. Here's a photo of the damage:"
+    return f"https://wa.me/{BIZ['whatsapp']}?text={urlquote(msg)}"
+
+
+def wa_btn(service="", label="WhatsApp us a photo", cls="fill"):
+    return f'<a class="btn {cls} wa" href="{html.escape(wa_url(service))}">{WA_ICON}{label}</a>'
+
 
 SERVICES = ["Body repair", "Respray", "Alloy wheel repair", "Lease / insurance repair", "Something else"]
 
@@ -109,6 +128,7 @@ def quote_form(service="", heading="Free quote", intro="Tell us what needs fixin
   <p class="hp"><label>Leave this empty <input name="bot-field"></label></p>
   <h2>{heading}</h2>
   <p>{intro}</p>
+  <p class="waquick">{WA_ICON}<span>Quicker on your phone? <a href="{html.escape(wa_url(service))}">WhatsApp us a photo</a></span></p>
   <div class="two"><div><label for="q-name">Name</label><input id="q-name" name="name" autocomplete="name" required></div>
   <div><label for="q-phone">Phone</label><input id="q-phone" name="phone" type="tel" autocomplete="tel" required></div></div>
   <label for="q-svc">What do you need?</label>
@@ -189,10 +209,10 @@ def reviews_block():
 REVIEW = """<blockquote class="review">“Very happy with the results! Highly recommend. Good to know there’s a collection and delivery service as well.”<cite>Customer review</cite></blockquote>"""
 
 
-def cta(title="Get your free quote", text="Send a photo of the damage and we will price it for you."):
+def cta(title="Get your free quote", text="WhatsApp a photo of the damage and we will price it for you.", service=""):
     return f"""<section class="ctaband"><div class="wrap">
   <div><h2>{title}</h2><p>{text}</p></div>
-  <div class="ctas"><a class="btn dark" href="tel:{BIZ['tel']}">Call {BIZ['phone']}</a><a class="btn line" href="sms:{BIZ['tel']}">Text us a photo</a></div>
+  <div class="ctas">{wa_btn(service, cls="dark")}<a class="btn line" href="tel:{BIZ['tel']}">Call {BIZ['phone']}</a></div>
 </div></section>"""
 
 
@@ -206,7 +226,8 @@ def header(active):
 <header class="site"><div class="wrap bar">
   <a class="logo" href="{href('')}" aria-label="Top Gunz Autopaint home"><b>Top Gunz</b><span>Autopaint</span></a>
   <nav class="main" id="nav" aria-label="Main"><ul>{items}</ul></nav>
-  <a class="btn fill" href="tel:{BIZ['tel']}">Call {BIZ['phone']}</a>
+  <a class="hphone" href="tel:{BIZ['tel']}">{BIZ['phone']}</a>
+  {wa_btn(label="WhatsApp a photo")}
   <button class="navbtn" type="button" data-navbtn aria-controls="nav" aria-expanded="false" aria-label="Menu">☰</button>
 </div></header>"""
 
@@ -244,12 +265,13 @@ def footer():
     <div><h3>Visit</h3><p>{BIZ['street']}<br>{BIZ['town']} {BIZ['postcode']}</p>
       <p><a href="{html.escape(BIZ['directions'])}">Get directions</a></p>
       <p>Mon–Fri 8am–5pm<br>Sat 8am–12pm</p>
-      <p><a href="tel:{BIZ['tel']}">{BIZ['phone']}</a><br><a href="mailto:{BIZ['email']}">{BIZ['email']}</a></p></div>
+      <p><a href="{html.escape(wa_url())}">WhatsApp {BIZ['phone']}</a><br><a href="tel:{BIZ['tel']}">Call {BIZ['phone']}</a><br><a href="mailto:{BIZ['email']}">{BIZ['email']}</a></p></div>
   </div>
   <div class="fbase"><span>© <span data-year>{date.today().year}</span> Top Gunz Autopaint, Burton upon Trent</span>
     <span><a href="{BIZ['facebook']}">Facebook</a> · <a href="{BIZ['instagram']}">Instagram</a></span></div>
 </div></footer>
-<div class="callbar"><a class="btn fill" href="tel:{BIZ['tel']}">Call now</a><a class="btn line" href="{href('contact')}#quote">Free quote</a></div>"""
+<div class="callbar">{wa_btn(label="WhatsApp")}<a class="btn line" href="tel:{BIZ['tel']}">Call now</a></div>
+<a class="wafloat" href="{html.escape(wa_url())}" aria-label="WhatsApp us a photo of the damage">{WA_ICON}<span>WhatsApp us</span></a>"""
 
 
 def faq_schema(body):
@@ -319,12 +341,14 @@ def build_page(src_file):
     body = raw[m.end():]
     path = meta["path"]
 
-    body = body.replace("{{MAP}}", map_block())
+    body = body.replace("{{MAP}}", map_block()).replace("{{WAICON}}", WA_ICON)
+    body = re.sub(r"\{\{WA(?::([^}]*))?\}\}", lambda mm: html.escape(wa_url(mm.group(1) or "")), body)
     body = body.replace("{{REVIEWS}}", reviews_block())
     body = body.replace("{{NEWSLETTER}}", NEWSLETTER).replace("{{REVIEW}}", REVIEW)
     body = re.sub(r"\{\{CRUMBS\}\}", lambda _: crumbs_html(meta), body)
     body = re.sub(r"\{\{QUOTE_FORM(?::([^}]*))?\}\}", lambda mm: quote_form(mm.group(1) or ""), body)
-    body = re.sub(r"\{\{CTA(?::([^|}]*)\|([^}]*))?\}\}", lambda mm: cta(mm.group(1), mm.group(2)) if mm.group(1) else cta(), body)
+    body = re.sub(r"\{\{CTA(?::([^|}]*)\|([^|}]*)(?:\|([^}]*))?)?\}\}",
+                  lambda mm: cta(mm.group(1), mm.group(2), mm.group(3) or "") if mm.group(1) else cta(), body)
 
     schemas = [BUSINESS_SCHEMA]
     if path and not meta.get("noindex"):

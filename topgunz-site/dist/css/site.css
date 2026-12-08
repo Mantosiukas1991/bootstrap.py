@@ -45,6 +45,14 @@ nav.main ul{display:flex;gap:22px;list-style:none;margin:0;padding:0}
 nav.main a{text-decoration:none;font-weight:600;color:#ddd;white-space:nowrap}
 nav.main a:hover,nav.main a[aria-current=page]{color:var(--g)}
 .bar .btn{margin-left:auto}
+.hphone{display:none;margin-left:auto;color:#ddd;font-weight:700;text-decoration:none;white-space:nowrap}.hphone:hover{color:var(--g)}
+/* WhatsApp: the main way to send photos of the damage */
+.waicon{width:1.25em;height:1.25em;flex:none}
+.waquick{display:flex;align-items:center;gap:10px;background:rgba(40,207,10,.1);border:1px solid rgba(40,207,10,.35);border-radius:12px;padding:10px 12px;font-size:15px}
+.waquick .waicon{color:var(--g);width:24px;height:24px}
+.waquick a{color:var(--g);font-weight:800}
+.wafloat{position:fixed;right:22px;bottom:22px;z-index:30;display:flex;align-items:center;gap:10px;padding:0 20px 0 16px;height:56px;border-radius:999px;background:var(--g);color:#000;font-weight:800;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+.wafloat:hover{background:var(--g-hover)}.wafloat .waicon{width:28px;height:28px}
 .navbtn{display:none;margin-left:auto;background:none;border:2px solid #444;color:#fff;border-radius:10px;width:48px;height:44px;font-size:20px;cursor:pointer}
 
 /* home hero */
@@ -274,11 +282,12 @@ footer.site{border-top:1px solid var(--line);padding:48px 0 110px;color:#9a9a9a;
 .callbar{display:none}
 
 @media(max-width:1180px){
+  .hphone{display:inline;margin-left:auto}
   nav.main{position:absolute;top:74px;left:0;right:0;background:#000;border-bottom:1px solid #222;display:none}
   nav.main.open{display:block}
   nav.main ul{flex-direction:column;gap:0;padding:8px max(5vw,16px) 16px}
   nav.main a{display:block;padding:12px 0}
-  .navbtn{display:block}.bar .btn{display:none}
+  .navbtn{display:block;margin-left:0}.bar .btn{display:none}
 }
 @media(max-width:900px){
   .hero .wrap,.news,.split{grid-template-columns:1fr}
@@ -286,6 +295,7 @@ footer.site{border-top:1px solid var(--line);padding:48px 0 110px;color:#9a9a9a;
   .svc,.posts,.contact,.gal{grid-template-columns:1fr 1fr}
   .steps{grid-template-columns:1fr 1fr}
   .fgrid{grid-template-columns:1fr 1fr}
+  .wafloat{display:none}
   .callbar{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px;background:rgba(0,0,0,.94);border-top:1px solid #333}
 }
 @media(max-width:600px){
