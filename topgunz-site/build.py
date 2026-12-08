@@ -48,7 +48,7 @@ BIZ = {
     "google_review_count": 14,
     "google_review": "https://www.google.com/maps/search/?api=1&query=Top+Gunz+Autopaint%2C+Wharf+Rd%2C+Burton-on-Trent+DE14+1PZ",
     "facebook": "https://www.facebook.com/topgunzautopaint",
-    "instagram": "https://www.instagram.com/topgunzautopaint",
+    "instagram": "https://www.instagram.com/topgunzautopaint/",
 }
 
 NAV = [
