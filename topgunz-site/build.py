@@ -149,6 +149,43 @@ def map_block():
 </div>"""
 
 
+# Google reviews for the carousel, copied word for word from the Google listing (Dec 2026).
+# Newest first. Names are shortened to first name + last initial. To add one, copy it exactly
+# (don't fix spelling) and keep only reviews that are complete, not cut off by "More".
+REVIEWS = [
+    ("Felix S.", "Communicative Staff and quick turnaround. Good quality work."),
+    ("Stephen", "Went to get a quote for the car. Great staff. Offered advice of what to do 1st. Couldn't ask for more. So once I've dealt with the advice. I will go back to get the work finished"),
+    ("John W.", "Outstanding service, expert craftsmanship at a fantastic price. Highly recommended"),
+    ("Pat T.", "Had some bodywork done via insurance. Communication was safly lacking until I spoke directly to Nick.  Then I had full explanation of progress. Great final job. Above and beyond. Would definitely return."),
+    ("Jamie K.", "Brilliant place they done a repair on my cracked alloy, friendly staff cannot fault them 👍"),
+    ("Keith S.", "Took my car for repair and what an excellent job they have made and gave me a very good price for the work i needed doing,nick kept me informed what was going on,i cannot thank them enough,i would highly recommend them to anybody who needs body work doing on there vehicle"),
+    ("Dave G.", "Did a marvellous job of painting and replacing decals on some motorbike panels. Fast turn a round, nice people to deal with. Highly recommend A***"),
+    ("S", "Excellent work really pleased with new colour of my alloys and at a great price to highly recommend 👍"),
+    ("Vladislavs D.", "Great job done. Highly recommended. Other companies asked twice the price I paid for these guys."),
+]
+
+GLOGO = '''<svg class="g" viewBox="0 0 48 48" aria-hidden="true"><path fill="#4285F4" d="M45.1 24.5c0-1.6-.1-3.1-.4-4.5H24v8.5h11.8c-.5 2.8-2.1 5.1-4.4 6.7v5.5h7.1c4.2-3.8 6.6-9.5 6.6-16.2z"/><path fill="#34A853" d="M24 46c5.9 0 10.9-2 14.5-5.3l-7.1-5.5c-2 1.3-4.5 2.1-7.4 2.1-5.7 0-10.5-3.8-12.2-9H4.5v5.7C8.1 41.1 15.5 46 24 46z"/><path fill="#FBBC05" d="M11.8 28.3c-.4-1.3-.7-2.7-.7-4.3s.3-3 .7-4.3V14H4.5C3 17 2 20.4 2 24s1 7 2.5 10l7.3-5.7z"/><path fill="#EA4335" d="M24 10.7c3.2 0 6.1 1.1 8.4 3.3l6.3-6.3C34.9 4.2 29.9 2 24 2 15.5 2 8.1 6.9 4.5 14l7.3 5.7c1.7-5.2 6.5-9 12.2-9z"/></svg>'''
+
+
+def reviews_block():
+    """Auto-scrolling carousel of Google reviews. js/site.js moves it slowly and pauses on
+    hover, touch or keyboard focus; with reduced motion it stays still and the arrows scroll it.
+    Not marked up as Review structured data: Google ignores (and can penalise) reviews a
+    business marks up about itself."""
+    cards = "".join(
+        f'''<figure class="rv"><blockquote>{html.escape(text)}</blockquote>
+  <figcaption><span class="av" aria-hidden="true">{html.escape(name[0])}</span><span><b>{html.escape(name)}</b><small>{GLOGO} Google review</small></span></figcaption></figure>'''
+        for name, text in REVIEWS)
+    return f'''<div class="reviews" data-reviews>
+  <div class="rvhead">
+    <div><h2>What customers say on Google</h2>{rating_line()}</div>
+    <div class="ctas"><a class="btn line" href="{html.escape(BIZ['maps'])}">Read all reviews on Google</a><a class="btn fill" href="{html.escape(BIZ['google_review'])}">Leave a review</a></div>
+  </div>
+  <div class="rvtrack" tabindex="0" role="region" aria-label="Google reviews, scrolling. Hover or focus to pause.">{cards}</div>
+  <div class="arrows"><button type="button" data-rv-prev aria-label="Previous reviews">←</button><button type="button" data-rv-next aria-label="Next reviews">→</button></div>
+</div>'''
+
+
 REVIEW = """<blockquote class="review">“Very happy with the results! Highly recommend. Good to know there’s a collection and delivery service as well.”<cite>Customer review</cite></blockquote>"""
 
 
@@ -283,6 +320,7 @@ def build_page(src_file):
     path = meta["path"]
 
     body = body.replace("{{MAP}}", map_block())
+    body = body.replace("{{REVIEWS}}", reviews_block())
     body = body.replace("{{NEWSLETTER}}", NEWSLETTER).replace("{{REVIEW}}", REVIEW)
     body = re.sub(r"\{\{CRUMBS\}\}", lambda _: crumbs_html(meta), body)
     body = re.sub(r"\{\{QUOTE_FORM(?::([^}]*))?\}\}", lambda mm: quote_form(mm.group(1) or ""), body)

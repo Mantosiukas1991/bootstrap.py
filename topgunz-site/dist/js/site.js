@@ -88,5 +88,58 @@
     maps.forEach(m => mapObserver.observe(m));
   }
 
+  // Google reviews carousel: slow endless scroll, pauses on hover / touch / focus / off-screen.
+  for (const box of document.querySelectorAll('[data-reviews]')) {
+    const track = box.querySelector('.rvtrack');
+    const originals = [...track.children];
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!still && originals.length > 1) {
+      for (const c of originals) {               // second copy makes the loop seamless
+        const copy = c.cloneNode(true);
+        copy.setAttribute('aria-hidden', 'true'); copy.inert = true;
+        track.append(copy);
+      }
+    }
+    const loopWidth = () => originals.length > 1 && !still ? track.scrollWidth / 2 : Infinity;
+    let pos = 0, last = 0, hover = false, focus = false, visible = false, pausedUntil = 0, ours = false;
+    const step = () => (originals[0]?.getBoundingClientRect().width || 300) + 18;
+    const nudge = d => {
+      pausedUntil = performance.now() + 2500;
+      track.scrollBy({ left: d * step(), behavior: still ? 'auto' : 'smooth' });
+    };
+    box.querySelector('[data-rv-prev]')?.addEventListener('click', () => nudge(-1));
+    box.querySelector('[data-rv-next]')?.addEventListener('click', () => nudge(1));
+    track.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight') { e.preventDefault(); nudge(1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); nudge(-1); }
+    });
+    if (still) continue;
+    track.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') hover = true; });
+    track.addEventListener('pointerleave', () => { hover = false; });
+    track.addEventListener('pointerdown', () => { pausedUntil = performance.now() + 4000; });
+    track.addEventListener('touchmove', () => { pausedUntil = performance.now() + 4000; }, { passive: true });
+    track.addEventListener('wheel', () => { pausedUntil = performance.now() + 2500; }, { passive: true });
+    track.addEventListener('focusin', () => { focus = true; });
+    track.addEventListener('focusout', () => { focus = false; });
+    track.addEventListener('scroll', () => { if (!ours) pos = track.scrollLeft; ours = false; }, { passive: true });
+    const seen = new IntersectionObserver(es => { visible = es[0].isIntersecting; });
+    seen.observe(track);
+    const tick = now => {
+      const dt = Math.min(now - (last || now), 64); last = now;
+      if (visible && !hover && !focus && !document.hidden && now > pausedUntil) {
+        pos += dt * 0.03;                         // about 30px a second
+        const w = loopWidth();
+        if (pos >= w) pos -= w;
+        ours = true; track.scrollLeft = pos;
+      } else if (now <= pausedUntil) {
+        const w = loopWidth();                     // keep manual scrolling inside the loop
+        if (track.scrollLeft >= w) { ours = true; track.scrollLeft -= w; }
+        pos = track.scrollLeft;
+      }
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }
+
   for (const y of document.querySelectorAll('[data-year]')) y.textContent = new Date().getFullYear();
 }

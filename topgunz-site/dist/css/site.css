@@ -212,6 +212,24 @@ a.card:hover .more{text-decoration:underline}
 .hours td:last-child{text-align:right;white-space:nowrap}
 
 /* footer */
+/* google reviews carousel */
+.reviews{margin-top:56px}
+.rvhead{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px 28px;margin-bottom:22px}
+.rvhead h2{margin-bottom:6px}
+.rvtrack{display:flex;gap:18px;overflow-x:auto;padding:4px 2px 14px;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+.rvtrack::-webkit-scrollbar{display:none}
+.rv{flex:0 0 min(340px,82vw);margin:0;background:#000;border:1px solid #3a3a3a;border-top:3px solid var(--g);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:18px}
+.alt .rv{background:#000}
+.band:not(.alt) .rv{background:var(--c)}
+.rv blockquote{margin:0;font-size:16px;line-height:1.55;color:#eee;flex:1}
+.rv blockquote::before{content:"“";display:block;font-size:44px;line-height:.6;color:var(--g);font-weight:900;margin-bottom:6px}
+.rv figcaption{display:flex;align-items:center;gap:12px}
+.rv .av{width:40px;height:40px;border-radius:50%;background:var(--g);color:#000;display:grid;place-items:center;font-weight:900;flex:none}
+.rv b{display:block}
+.rv small{display:flex;align-items:center;gap:6px;color:var(--mut);font-size:13px}
+.rv .g{width:14px;height:14px}
+.reviews .arrows{margin-top:6px}
+.reviews .grating b{font-size:22px}
 /* google map */
 .map{border-radius:18px;overflow:hidden;border:1px solid #3a3a3a;background:var(--c3)}
 .mapframe{position:relative;aspect-ratio:16/8}
