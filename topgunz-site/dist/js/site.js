@@ -27,39 +27,50 @@
     };
 
     // Quote form: WhatsApp first, email second.
+    // "Send on WhatsApp" is a real link, kept up to date as the customer types. Phones only hand a
+    // wa.me link straight to the WhatsApp app when the person taps a link; opening it from a
+    // script lands on the api.whatsapp.com page instead.
     const waBtn = f.querySelector('[data-via-wa]');
     const emailBtn = f.querySelector('[data-via-email]');
     const emailPart = f.querySelector('[data-byemail]');
     const phone = f.querySelector('input[name=phone]');
     if (f.dataset.wa && waBtn && emailPart) {
-      waBtn.hidden = false;
       emailPart.hidden = true;
       phone.required = false;
       emailBtn.textContent = 'No WhatsApp? Send by email instead';
       emailBtn.formNoValidate = true; // reveal the email fields first; checked on send below
+      const v = n => (f.elements[n] && f.elements[n].value || '').trim();
+      const waUrl = () => {
+        const lines = ["Hi Top Gunz, I'd like a free quote."];
+        if (v('name')) lines.push('Name: ' + v('name'));
+        lines.push('Service: ' + v('service'));
+        if (v('registration')) lines.push('Registration: ' + v('registration').toUpperCase());
+        if (v('message')) lines.push('Car and damage: ' + v('message'));
+        lines.push("I'll send photos of the damage in this chat.");
+        return 'https://wa.me/' + f.dataset.wa + '?text=' + encodeURIComponent(lines.join('\n'));
+      };
+      const sync = () => { waBtn.href = waUrl(); };
+      f.addEventListener('input', sync); f.addEventListener('change', sync); sync();
+      waBtn.addEventListener('click', e => {
+        const name = f.elements.name;
+        if (!name.value.trim()) { e.preventDefault(); name.reportValidity(); name.focus(); return; }
+        sync();
+        // Let the tap open WhatsApp, then swap the form for a confirmation.
+        setTimeout(() => {
+          const a = document.createElement('a');
+          a.className = 'btn fill wa'; a.href = waBtn.href; a.target = '_blank'; a.rel = 'noopener';
+          a.innerHTML = waBtn.innerHTML.replace('Send on WhatsApp', 'Open WhatsApp again');
+          done('WhatsApp should now be open with your message to us. Press send, then add photos of the damage in the chat. If it did not open, use the button below or message us on ' + PHONE + '.', a);
+        }, 400);
+      });
+      // Enter in a field: go to the WhatsApp button rather than the email route.
+      f.addEventListener('keydown', e => {
+        if (e.key === 'Enter' && e.target.tagName === 'INPUT' && emailPart.hidden) { e.preventDefault(); waBtn.focus(); }
+      });
     }
 
     f.addEventListener('submit', async e => {
       e.preventDefault();
-      const via = e.submitter && e.submitter.value;
-
-      if (via === 'whatsapp') {
-        if (!f.checkValidity()) { f.reportValidity(); return; }
-        const v = n => (f.elements[n] && f.elements[n].value || '').trim();
-        const lines = ["Hi Top Gunz, I'd like a free quote.", 'Name: ' + v('name'), 'Service: ' + v('service')];
-        if (v('registration')) lines.push('Registration: ' + v('registration').toUpperCase());
-        if (v('message')) lines.push('Car and damage: ' + v('message'));
-        lines.push("I'll send photos of the damage in this chat.");
-        const url = 'https://wa.me/' + f.dataset.wa + '?text=' + encodeURIComponent(lines.join('\n'));
-        // Phones: open the WhatsApp app in this tab. Computers: WhatsApp Web in a new tab.
-        if (matchMedia('(pointer:coarse)').matches) location.href = url;
-        else window.open(url, '_blank', 'noopener');
-        const a = document.createElement('a');
-        a.className = 'btn fill wa'; a.href = url; a.target = '_blank'; a.rel = 'noopener';
-        a.innerHTML = waBtn.innerHTML.replace('Send on WhatsApp', 'Open WhatsApp again');
-        done('WhatsApp should now be open with your message to us. Press send, then add photos of the damage in the chat. If it did not open, use the button below or message us on ' + PHONE + '.', a);
-        return;
-      }
 
       // Email route: first click shows the phone and photo fields.
       if (emailPart && emailPart.hidden) {

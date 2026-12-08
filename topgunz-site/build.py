@@ -154,7 +154,7 @@ def quote_form(service="", heading="Free quote", intro="Fill this in and tap <b>
     <label for="q-photo">Photo of the damage (optional)</label>
     <input id="q-photo" name="photo" type="file" accept="image/*">
   </div>
-  <button class="btn fill wa" type="submit" name="via" value="whatsapp" data-via-wa hidden>{WA_ICON}Send on WhatsApp</button>
+  <a class="btn fill wa" data-via-wa href="{html.escape(wa_url(service))}" target="_blank" rel="noopener">{WA_ICON}Send on WhatsApp</a>
   <button class="btn line" type="submit" name="via" value="email" data-via-email>Send my quote request</button>
 </form>"""
 
