@@ -69,5 +69,24 @@
     });
   }
 
+  // Google Map: on the live site, replace the preview picture with the interactive map
+  // (only when it scrolls near view, so it doesn't slow the page down).
+  const maps = document.querySelectorAll('.mapframe[data-embed]');
+  if (LIVE && maps.length) {
+    const load = el => {
+      const f = document.createElement('iframe');
+      f.src = el.dataset.embed;
+      f.title = 'Map: Top Gunz Autopaint, Wharf Road, Burton upon Trent';
+      f.loading = 'lazy';
+      f.referrerPolicy = 'no-referrer-when-downgrade';
+      f.allowFullscreen = true;
+      el.replaceChildren(f);
+    };
+    const mapObserver = new IntersectionObserver(entries => {
+      for (const en of entries) if (en.isIntersecting) { mapObserver.unobserve(en.target); load(en.target); }
+    }, { rootMargin: '400px' });
+    maps.forEach(m => mapObserver.observe(m));
+  }
+
   for (const y of document.querySelectorAll('[data-year]')) y.textContent = new Date().getFullYear();
 }

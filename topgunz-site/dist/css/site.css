@@ -210,11 +210,16 @@ a.card:hover .more{text-decoration:underline}
 .hours{width:100%;border-collapse:collapse}
 .hours td{padding:6px 0;border-bottom:1px solid #3a3a3a}
 .hours td:last-child{text-align:right;white-space:nowrap}
-.mapcard{position:relative;border-radius:18px;overflow:hidden;background:var(--c3);min-height:320px;display:grid;place-items:center;text-align:center;padding:28px;border:1px solid #333}
-.mapcard svg{position:absolute;inset:0;width:100%;height:100%;opacity:.55}
-.mapcard div{position:relative}
 
 /* footer */
+/* google map */
+.map{border-radius:18px;overflow:hidden;border:1px solid #3a3a3a;background:var(--c3)}
+.mapframe{position:relative;aspect-ratio:16/8}
+.mapframe img,.mapframe iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}
+.mapbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;padding:18px 22px;background:#000;border-top:3px solid var(--g)}
+.mapbar b{display:block;font-size:18px}
+.mapbar span{color:var(--mut);font-size:15px}
+@media(max-width:600px){.mapframe{aspect-ratio:4/3}.mapbar .ctas,.mapbar .btn{width:100%}}
 /* google review strip (above footer, every page) */
 .greview{background:var(--c);border-top:3px solid var(--g)}
 .greview .wrap{display:flex;align-items:center;gap:20px 28px;padding-block:28px;flex-wrap:wrap}

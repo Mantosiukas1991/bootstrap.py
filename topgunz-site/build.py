@@ -4,7 +4,7 @@
 Each page's content lives in src/<name>.html and starts with a JSON header:
     <!--meta {"title": "...", "description": "...", ...} -->
 This script wraps it in the shared head, header, footer and call bar, fills in
-the {{QUOTE_FORM}}, {{NEWSLETTER}}, {{CTA}} and {{REVIEW}} placeholders, adds
+the {{QUOTE_FORM}}, {{NEWSLETTER}}, {{CTA}}, {{REVIEW}} and {{MAP}} placeholders, adds
 structured data (business, breadcrumbs, FAQ, blog posts) and writes dist/<name>.html,
 plus sitemap.xml, robots.txt and _redirects.
 
@@ -29,11 +29,16 @@ BIZ = {
     "street": "Unit 7-8 Yeomans Industrial Estate, Wharf Road",
     "town": "Burton upon Trent",
     "postcode": "DE14 1PZ",
-    "maps": "https://goo.gl/maps/sgCVFAeivhJ8q6QG7",
+    # Google Maps: the business listing "Top Gunz Autopaint, Wharf Rd" (checked against Google, Dec 2026)
+    "maps": "https://www.google.com/maps/search/?api=1&query=Top+Gunz+Autopaint%2C+Wharf+Rd%2C+Burton-on-Trent+DE14+1PZ",
+    "directions": "https://www.google.com/maps/dir/?api=1&destination=Top+Gunz+Autopaint%2C+Wharf+Rd%2C+Burton-on-Trent+DE14+1PZ",
+    "map_embed": "https://www.google.com/maps?q=Top+Gunz+Autopaint,+Wharf+Rd,+Burton-on-Trent+DE14+1PZ&z=16&output=embed",
+    "lat": 52.8144705,
+    "lng": -1.626338,
     # Link for the "Leave us a Google review" button. Swap in the direct review link from
     # Google Business Profile (Home → "Ask for reviews" → copy link, looks like https://g.page/r/.../review)
     # so customers land straight on the review box. Until then it opens the Google Maps listing.
-    "google_review": "https://goo.gl/maps/sgCVFAeivhJ8q6QG7",
+    "google_review": "https://www.google.com/maps/search/?api=1&query=Top+Gunz+Autopaint%2C+Wharf+Rd%2C+Burton-on-Trent+DE14+1PZ",
     "facebook": "https://www.facebook.com/topgunzautopaint",
     "instagram": "https://www.instagram.com/topgunzautopaint",
 }
@@ -73,6 +78,7 @@ BUSINESS_SCHEMA = {
     "image": f"{SITE}/img/red-door-after.jpg",
     "logo": f"{SITE}/img/logo.jpg",
     "hasMap": BIZ["maps"],
+    "geo": {"@type": "GeoCoordinates", "latitude": BIZ["lat"], "longitude": BIZ["lng"]},
     "address": {
         "@type": "PostalAddress",
         "streetAddress": BIZ["street"],
@@ -123,6 +129,21 @@ NEWSLETTER = """<div class="news">
   </form>
 </div>"""
 
+def map_block():
+    """Google Map of the workshop. The live site swaps the preview picture for the
+    interactive map (js/site.js); previews that block other sites keep the picture."""
+    e = lambda v: html.escape(v, quote=True)
+    return f"""<div class="map">
+  <div class="mapframe" data-embed="{e(BIZ['map_embed'])}">
+    <a href="{e(BIZ['maps'])}"><img src="img/map.jpg" alt="Google Map showing Top Gunz Autopaint on Wharf Road, Burton upon Trent, near the River Trent" loading="lazy"></a>
+  </div>
+  <div class="mapbar">
+    <div><b>Top Gunz Autopaint</b><span>{BIZ['street']}, {BIZ['town']} {BIZ['postcode']}</span></div>
+    <div class="ctas"><a class="btn fill" href="{e(BIZ['directions'])}">Get directions</a><a class="btn line" href="{e(BIZ['maps'])}">Open in Google Maps</a></div>
+  </div>
+</div>"""
+
+
 REVIEW = """<blockquote class="review">“Very happy with the results! Highly recommend. Good to know there’s a collection and delivery service as well.”<cite>Customer review</cite></blockquote>"""
 
 
@@ -164,6 +185,7 @@ def footer():
     <div><h3>Services</h3><ul>{svc}</ul></div>
     <div><h3>More</h3><ul>{more}</ul></div>
     <div><h3>Visit</h3><p>{BIZ['street']}<br>{BIZ['town']} {BIZ['postcode']}</p>
+      <p><a href="{html.escape(BIZ['directions'])}">Get directions</a></p>
       <p>Mon–Fri 8am–5pm<br>Sat 8am–12pm</p>
       <p><a href="tel:{BIZ['tel']}">{BIZ['phone']}</a><br><a href="mailto:{BIZ['email']}">{BIZ['email']}</a></p></div>
   </div>
@@ -240,6 +262,7 @@ def build_page(src_file):
     body = raw[m.end():]
     path = meta["path"]
 
+    body = body.replace("{{MAP}}", map_block())
     body = body.replace("{{NEWSLETTER}}", NEWSLETTER).replace("{{REVIEW}}", REVIEW)
     body = re.sub(r"\{\{CRUMBS\}\}", lambda _: crumbs_html(meta), body)
     body = re.sub(r"\{\{QUOTE_FORM(?::([^}]*))?\}\}", lambda mm: quote_form(mm.group(1) or ""), body)

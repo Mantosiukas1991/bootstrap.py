@@ -48,7 +48,9 @@ Shared parts live in `build.py`, so they only need changing once:
 - the menu: `NAV`
 - the quote form, newsletter box, review and green call-to-action band
 
-In a page, these placeholders are filled in by the build: `{{QUOTE_FORM}}` (or `{{QUOTE_FORM:Respray}}` to preselect a service), `{{NEWSLETTER}}`, `{{REVIEW}}`, `{{CTA}}` (or `{{CTA:Title|Text}}`) and `{{CRUMBS}}`.
+In a page, these placeholders are filled in by the build: `{{QUOTE_FORM}}` (or `{{QUOTE_FORM:Respray}}` to preselect a service), `{{NEWSLETTER}}`, `{{REVIEW}}`, `{{CTA}}` (or `{{CTA:Title|Text}}`), `{{MAP}}` (Google Map of the workshop with directions buttons) and `{{CRUMBS}}`.
+
+The map is pinned to the "Top Gunz Autopaint" Google listing (`map_embed`, `lat`, `lng` in `BIZ`). On the live site it loads the interactive Google Map; in previews that block other sites it shows `img/map.jpg` instead.
 
 ### Adding a blog post
 
