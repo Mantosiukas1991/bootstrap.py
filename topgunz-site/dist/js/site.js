@@ -14,6 +14,16 @@
     document.addEventListener('keydown', e => { if (e.key === 'Escape') set(false); });
   }
 
+  // Services drop-down: opens on hover and keyboard focus (CSS); the button toggles it for touch and clicks
+  for (const dd of document.querySelectorAll('.dd')) {
+    const b = dd.querySelector('.ddbtn');
+    const set = open => { dd.classList.toggle('open', open); b.setAttribute('aria-expanded', String(open)); };
+    b.addEventListener('click', () => set(!dd.classList.contains('open')));
+    document.addEventListener('click', e => { if (!dd.contains(e.target)) set(false); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') set(false); });
+    dd.addEventListener('mouseleave', () => set(false));
+  }
+
   // Forms (quote, newsletter)
   const PHONE = '07814 763070';
   for (const f of document.querySelectorAll('form[data-netlify]')) {

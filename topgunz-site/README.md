@@ -45,7 +45,8 @@ topgunz-site/
 
 Shared parts live in `build.py`, so they only need changing once:
 - phone, email, address and social links: the `BIZ` dictionary
-- the menu: `NAV`
+- the menu: `SERVICE_NAV` (the Services drop-down and the footer's Services column) and `NAV`
+- the services in the quote form's "What do you need?" list: `SERVICES`
 - the quote form, newsletter box, review and green call-to-action band
 
 In a page, these placeholders are filled in by the build: `{{QUOTE_FORM}}` (or `{{QUOTE_FORM:Respray}}` to preselect a service), `{{NEWSLETTER}}`, `{{REVIEWS}}`, `{{CTA}}` (or `{{CTA:Title|Text}}`, or `{{CTA:Title|Text|Respray}}` to name the service in the WhatsApp message), `{{WA}}` / `{{WA:Respray}}` (a WhatsApp link), `{{WAICON}}` (the WhatsApp icon), `{{QUOTE:Keith S.}}` (one of the Google reviews in `REVIEWS`, word for word), `{{MAP}}` (Google Map of the workshop with directions buttons) and `{{CRUMBS}}`.
@@ -82,4 +83,6 @@ Copy one of the article files in `src/`, change the `path`, `title`, `descriptio
 - That they are closed on Sundays (the old site only listed Mon–Fri and Saturday)
 - The service and blog wording, so it sounds like them
 - That 07814 763070 is on WhatsApp (ideally WhatsApp Business, with a greeting message and opening hours set), and who answers it
+- Photos for the machine polishing and headlight restoration pages (before and after, ideally). Until then those pages use existing workshop photos as backgrounds only
+- The machine polishing and headlight restoration copy, including whether they seal headlights after restoring and what protection they offer after polishing
 - Any more reviews they are happy to show, and any accreditations or guarantees to add

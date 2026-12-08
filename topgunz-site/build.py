@@ -51,11 +51,16 @@ BIZ = {
     "instagram": "https://www.instagram.com/topgunzautopaint/",
 }
 
-NAV = [
+# Services: shown in the "Services" drop-down in the menu and the footer's Services column
+SERVICE_NAV = [
     ("body-repairs", "Body repairs"),
     ("resprays", "Resprays"),
     ("alloy-wheel-repairs", "Alloy wheels"),
     ("lease-insurance-repairs", "Lease & insurance"),
+    ("machine-polishing", "Machine polishing"),
+    ("headlight-restoration", "Headlight restoration"),
+]
+NAV = SERVICE_NAV + [
     ("gallery", "Gallery"),
     ("blog", "Blog"),
     ("contact", "Contact"),
@@ -77,8 +82,12 @@ def wa_url(service=""):
     """wa.me link that opens a WhatsApp chat with the shop and a message already typed,
     so the customer only has to attach the photo and press send."""
     s = service.strip().lower()
-    what = f" for {'an' if s[:1] in 'aeiou' else 'a'} {s}" if s and s != "something else" else ""
-    msg = f"Hi Top Gunz, I'd like a free quote{what}. Here's a photo of the damage:"
+    if s in ("machine polishing", "headlight restoration"):
+        what, photo = f" for {s}", "Here's a photo:"
+    else:
+        what = f" for {'an' if s[:1] in 'aeiou' else 'a'} {s}" if s and s != "something else" else ""
+        photo = "Here's a photo of the damage:"
+    msg = f"Hi Top Gunz, I'd like a free quote{what}. {photo}"
     return f"https://wa.me/{BIZ['whatsapp']}?text={urlquote(msg)}"
 
 
@@ -86,7 +95,7 @@ def wa_btn(service="", label="WhatsApp us a photo", cls="fill"):
     return f'<a class="btn {cls} wa" href="{html.escape(wa_url(service))}">{WA_ICON}{label}</a>'
 
 
-SERVICES = ["Body repair", "Respray", "Alloy wheel repair", "Lease / insurance repair", "Something else"]
+SERVICES = ["Body repair", "Respray", "Alloy wheel repair", "Lease / insurance repair", "Machine polishing", "Headlight restoration", "Something else"]
 
 
 def url(path):
@@ -241,10 +250,11 @@ def cta(title="Get your free quote", text="WhatsApp a photo of the damage and we
 
 def header(active):
     cur = ' aria-current="page"'
-    items = "".join(
-        f'<li><a href="{href(p)}"{cur if p == active else ""}>{html.escape(label)}</a></li>'
-        for p, label in NAV
-    )
+    link = lambda p, label: f'<li><a href="{href(p)}"{cur if p == active else ""}>{html.escape(label)}</a></li>'
+    in_svc = " cur" if active in dict(SERVICE_NAV) else ""
+    items = (f'<li class="dd"><button class="ddbtn{in_svc}" type="button" aria-expanded="false" aria-controls="svcmenu">Services</button>'
+             f'<ul class="ddmenu" id="svcmenu">{"".join(link(p, l) for p, l in SERVICE_NAV)}</ul></li>'
+             + "".join(link(p, l) for p, l in NAV[len(SERVICE_NAV):]))
     return f"""<a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="wrap bar">
   <a class="logo" href="{href('')}"><img src="img/logo-wordmark.webp" alt="Top Gunz Autopaint home" width="480" height="108"></a>
@@ -271,8 +281,8 @@ def rating_line():
 
 
 def footer():
-    svc = "".join(f'<li><a href="{href(p)}">{html.escape(l)}</a></li>' for p, l in NAV[:4])
-    more = "".join(f'<li><a href="{href(p)}">{html.escape(l)}</a></li>' for p, l in NAV[4:])
+    svc = "".join(f'<li><a href="{href(p)}">{html.escape(l)}</a></li>' for p, l in SERVICE_NAV)
+    more = "".join(f'<li><a href="{href(p)}">{html.escape(l)}</a></li>' for p, l in NAV[len(SERVICE_NAV):])
     return f"""<section class="greview" aria-labelledby="greview-h"><div class="wrap">
   <svg class="glogo" viewBox="0 0 48 48" aria-hidden="true"><path fill="#4285F4" d="M45.1 24.5c0-1.6-.1-3.1-.4-4.5H24v8.5h11.8c-.5 2.8-2.1 5.1-4.4 6.7v5.5h7.1c4.2-3.8 6.6-9.5 6.6-16.2z"/><path fill="#34A853" d="M24 46c5.9 0 10.9-2 14.5-5.3l-7.1-5.5c-2 1.3-4.5 2.1-7.4 2.1-5.7 0-10.5-3.8-12.2-9H4.5v5.7C8.1 41.1 15.5 46 24 46z"/><path fill="#FBBC05" d="M11.8 28.3c-.4-1.3-.7-2.7-.7-4.3s.3-3 .7-4.3V14H4.5C3 17 2 20.4 2 24s1 7 2.5 10l7.3-5.7z"/><path fill="#EA4335" d="M24 10.7c3.2 0 6.1 1.1 8.4 3.3l6.3-6.3C34.9 4.2 29.9 2 24 2 15.5 2 8.1 6.9 4.5 14l7.3 5.7c1.7-5.2 6.5-9 12.2-9z"/></svg>
   <div class="gtext"><h2 id="greview-h">Happy with your repair? <span>Leave us a Google review</span></h2>
