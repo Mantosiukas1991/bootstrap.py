@@ -212,6 +212,13 @@ a.card:hover .more{text-decoration:underline}
 .hours td:last-child{text-align:right;white-space:nowrap}
 
 /* footer */
+/* homepage faq */
+.faqgrid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:clamp(28px,5vw,64px);align-items:start}
+.faqintro{position:sticky;top:100px}
+.faqintro .btn{margin-top:8px}
+.faqgrid .faq{margin-top:0;max-width:none}
+.faq details p a{color:var(--g)}
+@media(max-width:900px){.faqgrid{grid-template-columns:1fr}.faqintro{position:static}}
 /* google reviews carousel */
 .reviews{margin-top:56px}
 .rvhead{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px 28px;margin-bottom:22px}
