@@ -83,6 +83,7 @@ Copy one of the article files in `src/`, change the `path`, `title`, `descriptio
 - That they are closed on Sundays (the old site only listed Mon–Fri and Saturday)
 - The service and blog wording, so it sounds like them
 - That 07814 763070 is on WhatsApp (ideally WhatsApp Business, with a greeting message and opening hours set), and who answers it
+- **Headlight restoration example photos** (`img/*headlight-restoration*`): these came from the web, are not the client's own work, and are captioned as examples. Check they are licensed for use, or replace them with the client's own before and after photos, before launch
 - Photos for the machine polishing and headlight restoration pages (before and after, ideally). Until then those pages use existing workshop photos as backgrounds only
 - The machine polishing and headlight restoration copy, including whether they seal headlights after restoring and what protection they offer after polishing
 - Any more reviews they are happy to show, and any accreditations or guarantees to add
