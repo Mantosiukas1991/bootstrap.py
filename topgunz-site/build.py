@@ -171,6 +171,9 @@ def quote_form(service="", heading="Free quote", intro="Fill this in and tap <b>
 # Blog posts, newest first. Used for the "More from the blog" cards at the foot of
 # each post ({{RELATED}}). Add new posts here as well as to blog.html.
 BLOG_POSTS = [
+    ("machine-polishing-guide-diy", "Paint care", "Machine polishing: why it matters and how to do it yourself",
+     "img/machine-polishing-50-50-bonnet.webp", "Black bonnet half polished, half swirled",
+     "What polishing does for your paint, and a step by step DIY guide."),
     ("cloudy-headlights-diy-restoration", "Headlights", "Cloudy headlights: why they matter and how to fix them",
      "img/headlight-restoration-before.webp", "Yellowed, cloudy car headlight",
      "Why clear lenses matter at night and at your MOT, and a budget DIY fix."),
