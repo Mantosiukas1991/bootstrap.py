@@ -115,6 +115,7 @@
   for (const f of document.querySelectorAll('form[data-service]')) {
     const sel = f.querySelector('select[name=service]');
     if (sel) for (const o of sel.options) if (o.value === f.dataset.service) o.selected = true;
+    sel?.dispatchEvent(new Event('change', { bubbles: true })); // refresh the WhatsApp link
   }
 
   // Before / after sliders

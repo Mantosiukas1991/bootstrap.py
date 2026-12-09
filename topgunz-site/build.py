@@ -54,6 +54,7 @@ BIZ = {
 # Services: shown in the "Services" drop-down in the menu and the footer's Services column
 SERVICE_NAV = [
     ("body-repairs", "Body repairs"),
+    ("bumper-repairs", "Bumper repairs"),
     ("resprays", "Resprays"),
     ("alloy-wheel-repairs", "Alloy wheels"),
     ("lease-insurance-repairs", "Lease & insurance"),
@@ -95,7 +96,7 @@ def wa_btn(service="", label="WhatsApp us a photo", cls="fill"):
     return f'<a class="btn {cls} wa" href="{html.escape(wa_url(service))}">{WA_ICON}{label}</a>'
 
 
-SERVICES = ["Body repair", "Respray", "Alloy wheel repair", "Lease / insurance repair", "Machine polishing", "Headlight restoration", "Something else"]
+SERVICES = ["Body repair", "Bumper repair", "Respray", "Alloy wheel repair", "Lease / insurance repair", "Machine polishing", "Headlight restoration", "Something else"]
 
 
 def url(path):

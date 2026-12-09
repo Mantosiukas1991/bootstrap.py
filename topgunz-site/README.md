@@ -20,7 +20,8 @@ topgunz-site/
 | Page | File | Aimed at searches like |
 |---|---|---|
 | Home | `index.html` | body shop Burton upon Trent |
-| Body repairs | `body-repairs.html` | dent repair Burton, bumper scuff repair |
+| Body repairs | `body-repairs.html` | dent repair Burton, car body repair |
+| Bumper repairs | `bumper-repairs.html` | bumper repair Burton, cracked bumper repair, bumper scuff repair |
 | Resprays | `resprays.html` | car respray Burton upon Trent |
 | Alloy wheel repairs | `alloy-wheel-repairs.html` | alloy wheel repair Burton |
 | Lease & insurance repairs | `lease-insurance-repairs.html` | lease return damage repair |
