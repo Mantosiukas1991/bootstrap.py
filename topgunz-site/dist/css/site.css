@@ -360,3 +360,16 @@ footer.site{border-top:1px solid var(--line);padding:48px 0 110px;color:#9a9a9a;
   .hero:has(.brandbg)::before{background:linear-gradient(180deg,rgba(0,0,0,0) 0,rgba(0,0,0,0) 80vw,rgba(0,0,0,.8) 90vw,#000 100vw)}
   .hero:has(.brandbg) .wrap{padding-top:86vw}
 }
+/* Desktop: show the whole square artwork centred at the top of the hero, with a blurred,
+   darkened copy filling the sides, and the headline and quote form below it */
+.hero img.brandblur{display:none}
+@media (min-width:901px){
+  .hero:has(.brandbg){min-height:0;align-items:start}
+  .hero img.brandblur{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-3;filter:blur(28px) brightness(.4) saturate(1.2);transform:scale(1.1)}
+  .hero{overflow:hidden}
+  .hero img.brandbg{inset:0 auto auto 50%;transform:translateX(-50%);width:auto;height:var(--art);aspect-ratio:1;object-fit:contain}
+  .hero:has(.brandbg){--art:min(600px,62vh)}
+  .hero img.brandbg{-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+  .hero:has(.brandbg)::before{background:linear-gradient(180deg,rgba(0,0,0,0) 0,rgba(0,0,0,0) calc(var(--art) * .8),rgba(0,0,0,.85) calc(var(--art) * .95),#000 calc(var(--art) + 40px))}
+  .hero:has(.brandbg) .wrap{padding-top:calc(var(--art) * .92)}
+}
