@@ -352,3 +352,11 @@ footer.site{border-top:1px solid var(--line);padding:48px 0 110px;color:#9a9a9a;
 .svctrack .card img{aspect-ratio:4/3}
 @media (max-width:1000px){.svctrack .card{flex-basis:calc((100% - 22px)/2)}}
 @media (max-width:640px){.svctrack .card{flex-basis:85%}}
+/* Phones and tablets: show the whole square brand artwork at the top of the hero,
+   fading into black where the headline starts, instead of cropping it to a narrow slice */
+@media (max-width:900px){
+  .hero:has(.brandbg){align-items:start;min-height:0}
+  .hero img.brandbg{bottom:auto;height:auto;aspect-ratio:1;object-fit:cover;object-position:center}
+  .hero:has(.brandbg)::before{background:linear-gradient(180deg,rgba(0,0,0,0) 0,rgba(0,0,0,0) 80vw,rgba(0,0,0,.8) 90vw,#000 100vw)}
+  .hero:has(.brandbg) .wrap{padding-top:86vw}
+}
