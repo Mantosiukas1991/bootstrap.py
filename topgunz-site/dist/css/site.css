@@ -345,8 +345,10 @@ footer.site{border-top:1px solid var(--line);padding:48px 0 110px;color:#9a9a9a;
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 /* Homepage hero: brand artwork background (keep its green, show the spray guns) */
 .hero img.brandbg{filter:none;object-position:center 30%}
-/* Homepage mini service cards with a picture */
-.mini.pic{flex-direction:row;padding:0;overflow:hidden;gap:0}
-.mini.pic img{width:42%;flex:none;object-fit:cover;align-self:stretch;height:auto;min-height:100%;display:block}
-.mini.pic .mtxt{display:flex;flex-direction:column;justify-content:space-between;gap:12px;padding:22px 24px;flex:1}
-@media (max-width:520px){.mini.pic{flex-direction:column}.mini.pic img{width:100%;aspect-ratio:16/9;min-height:0}}
+/* Homepage "What we fix" carousel: 3 cards across on desktop, 2 on tablet, 1 and a peek on phones */
+.svcs{margin-top:34px}
+.svctrack{gap:22px}
+.svctrack .card{flex:0 0 calc((100% - 44px)/3);scroll-snap-align:start}
+.svctrack .card img{aspect-ratio:4/3}
+@media (max-width:1000px){.svctrack .card{flex-basis:calc((100% - 22px)/2)}}
+@media (max-width:640px){.svctrack .card{flex-basis:85%}}
