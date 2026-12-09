@@ -67,7 +67,7 @@ If the client has the logo as a vector file (SVG, AI or EPS) or a PNG with a tra
 
 ### Adding a blog post
 
-Copy one of the article files in `src/`, change the `path`, `title`, `description`, `crumbs` and `article.date` in its header, write the post, add a card for it to `src/blog.html` (and the homepage if you like), then run the build. The sitemap updates by itself.
+Copy one of the article files in `src/`, change the `path`, `title`, `description`, `crumbs` and `article.date` in its header, write the post, add a card for it to `src/blog.html` (and the homepage if you like), add it to the top of `BLOG_POSTS` in `build.py` so it appears in the "More from the blog" cards (`{{RELATED}}`) at the foot of every other post, then run the build. The sitemap updates by itself. Where it reads naturally, link to the new post from the text of older ones too.
 
 ## Going live
 

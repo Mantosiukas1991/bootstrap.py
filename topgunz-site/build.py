@@ -4,7 +4,7 @@
 Each page's content lives in src/<name>.html and starts with a JSON header:
     <!--meta {"title": "...", "description": "...", ...} -->
 This script wraps it in the shared head, header, footer and call bar, fills in
-the {{QUOTE_FORM}}, {{NEWSLETTER}}, {{CTA}}, {{WA}}, {{WAICON}}, {{REVIEW}} and {{MAP}} placeholders, adds
+the {{QUOTE_FORM}}, {{NEWSLETTER}}, {{CTA}}, {{WA}}, {{WAICON}}, {{REVIEW}}, {{RELATED}} and {{MAP}} placeholders, adds
 structured data (business, breadcrumbs, FAQ, blog posts) and writes dist/<name>.html,
 plus sitemap.xml, robots.txt and _redirects.
 
@@ -166,6 +166,33 @@ def quote_form(service="", heading="Free quote", intro="Fill this in and tap <b>
   <a class="btn fill wa" data-via-wa href="{html.escape(wa_url(service))}" target="_blank" rel="noopener">{WA_ICON}Send on WhatsApp</a>
   <button class="btn line" type="submit" name="via" value="email" data-via-email>Send my quote request</button>
 </form>"""
+
+
+# Blog posts, newest first. Used for the "More from the blog" cards at the foot of
+# each post ({{RELATED}}). Add new posts here as well as to blog.html.
+BLOG_POSTS = [
+    ("cloudy-headlights-diy-restoration", "Headlights", "Cloudy headlights: why they matter and how to fix them",
+     "img/headlight-restoration-before.webp", "Yellowed, cloudy car headlight",
+     "Why clear lenses matter at night and at your MOT, and a budget DIY fix."),
+    ("kerbed-alloys-repair-or-replace", "Alloy wheels", "Kerbed alloys: repair or replace?",
+     "img/alloy-kerbed.jpg", "Kerbed alloy wheel rim",
+     "What can be saved, and when a new wheel is the safer call."),
+    ("how-we-colour-match-car-paint", "Resprays", "How we colour match your paint",
+     "img/door-masking.jpg", "Car masked for paint",
+     "Paint codes, blending and why daylight matters."),
+    ("lease-car-return-damage", "Lease returns", "Handing back a lease car? Check these first",
+     "img/bumper-before.jpg", "Scuffed bumper corner",
+     "The scuffs and chips worth sorting before inspection."),
+]
+
+
+def related_posts(current, n=3):
+    cards = "".join(
+        f'<a class="post" href="{p}.html"><img src="{img}" alt="{html.escape(alt)}" loading="lazy">'
+        f'<div><small>{tag}</small><h3>{html.escape(t)}</h3><p>{html.escape(blurb)}</p></div></a>'
+        for p, tag, t, img, alt, blurb in [b for b in BLOG_POSTS if b[0] != current][:n])
+    return (f'<section class="band alt related"><div class="wrap">\n  <h2>More from the blog</h2>\n'
+            f'  <div class="posts">{cards}</div>\n</div></section>')
 
 
 NEWSLETTER = """<div class="news">
@@ -376,6 +403,7 @@ def build_page(src_file):
     path = meta["path"]
 
     body = body.replace("{{SOCIAL}}", social_links())
+    body = body.replace("{{RELATED}}", related_posts(path))
     body = re.sub(r"\{\{QUOTE:([^}]*)\}\}", lambda mm: review_quote(mm.group(1)), body)
     body = body.replace("{{MAP}}", map_block()).replace("{{WAICON}}", WA_ICON)
     body = re.sub(r"\{\{WA(?::([^}]*))?\}\}", lambda mm: html.escape(wa_url(mm.group(1) or "")), body)
